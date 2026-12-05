@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" fill="none">
+  <!-- Decorative botanical branch, Jasmine AI Solutions brand illustration -->
+  <path d="M120 318C118 250 112 170 96 96C88 60 76 30 60 6" stroke="#7F8C72" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#A3AD96">
+    <path d="M114 262c-30-6-58-28-66-58 32 2 58 22 66 58z"/>
+    <path d="M117 232c26-14 58-16 84-2-22 22-56 26-84 2z" fill="#B7C0AA"/>
+    <path d="M108 196c-28-10-50-36-52-66 30 8 50 32 52 66z" fill="#8E9A80"/>
+    <path d="M110 170c22-20 52-28 80-20-16 26-48 36-80 20z"/>
+    <path d="M100 126c-24-14-40-42-36-70 26 12 40 40 36 70z" fill="#B7C0AA"/>
+    <path d="M100 104c18-22 44-34 72-30-12 28-40 42-72 30z" fill="#8E9A80"/>
+    <path d="M86 64c-20-10-34-32-32-56 22 10 34 32 32 56z"/>
+    <path d="M84 50c12-18 32-28 54-26-8 22-30 34-54 26z" fill="#B7C0AA"/>
+  </g>
+  <g stroke="#EEF0E8" stroke-width="1" stroke-linecap="round" opacity=".7">
+    <path d="M112 258c-18-12-36-30-56-48"/>
+    <path d="M118 230c24-2 50-2 74 0"/>
+    <path d="M106 192c-14-16-28-34-42-54"/>
+    <path d="M112 166c22-8 46-12 70-14"/>
+    <path d="M98 122c-10-18-18-38-28-58"/>
+    <path d="M102 100c18-10 38-18 62-22"/>
+  </g>
+</svg>

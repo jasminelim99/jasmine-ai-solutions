@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Your Business Assessment | Jasmine AI Solutions</title>
+  <meta name="description" content="Tell us about your business, current challenges and goals. The Business Assessment takes approximately 3–5 minutes.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="assessment">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="assessment-title">
+      <img class="hero-leaf hero-leaf--left" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
+      <div class="container assessment-layout">
+
+        <!-- ============ 1. INTRODUCTION ============ -->
+        <aside class="assessment-intro">
+          <p class="eyebrow">Let’s Understand Your Business</p>
+          <h1 id="assessment-title">Get Your Business Assessment.</h1>
+          <p class="lead">Every business is different.</p>
+          <p class="lead">Tell us about your business, current challenges and goals. This will help us understand your requirements and explore suitable AI or digital solutions.</p>
+          <span class="time-chip"><i data-icon="clock"></i> Estimated completion time: approximately 3–5 minutes</span>
+
+          <div class="mini-steps">
+            <div class="mini-step">
+              <span class="ms-icon"><i data-icon="clipboard"></i></span>
+              <div><strong>1. Fill in the assessment</strong><span>Seven short questions about your business.</span></div>
+            </div>
+            <div class="mini-step">
+              <span class="ms-icon"><i data-icon="search"></i></span>
+              <div><strong>2. We review your needs</strong><span>We look at your answers and current challenges.</span></div>
+            </div>
+            <div class="mini-step">
+              <span class="ms-icon"><i data-icon="message"></i></span>
+              <div><strong>3. We get in touch</strong><span>To explore suitable solutions together.</span></div>
+            </div>
+          </div>
+
+          <div class="float-card mt-7" style="position:relative;display:flex;max-width:360px">
+            <img src="assets/images/founder-portrait.jpg" alt="Jasmine, founder" width="52" height="52" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 15%">
+            <span><strong>Your answers are reviewed by Jasmine</strong><small>Founder, Jasmine AI Solutions</small></span>
+          </div>
+        </aside>
+
+        <!-- ============ 2. FORM ============ -->
+        <div class="form-card">
+          <div id="form-success" class="form-success" aria-live="polite">
+            <div class="success-icon"><i data-icon="check"></i></div>
+            <h2>Thank you for completing your business assessment!</h2>
+            <p>We’ve received your information. Our team will review your requirements and get in touch with you soon.</p>
+            <a class="btn btn-secondary mt-6" href="index.html">Back to Home</a>
+          </div>
+
+          <form id="assessment-form" novalidate aria-labelledby="form-title">
+            <header>
+              <h2 id="form-title">Business Assessment Form</h2>
+              <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            </header>
+
+            <div id="form-alert" class="form-alert" aria-live="polite"></div>
+
+            <!-- Q1 -->
+            <div class="field">
+              <label class="field-label" for="industry"><span class="q-num">01</span>What industry is your business in? <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="industry-hint">Short answer.</span>
+              <input class="input" type="text" id="industry" name="industry" placeholder="e.g. Beauty &amp; Wellness / F&amp;B / Retail" autocomplete="organization-title" required aria-describedby="industry-hint industry-error" maxlength="120">
+              <p class="field-error" id="industry-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <!-- Q2 -->
+            <div class="field">
+              <label class="field-label" for="location"><span class="q-num">02</span>Where is your business currently based? <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="location-hint">Short answer.</span>
+              <input class="input" type="text" id="location" name="location" placeholder="e.g. Kuala Lumpur / Selangor / Penang / Johor" autocomplete="address-level1" required aria-describedby="location-hint location-error" maxlength="120">
+              <p class="field-error" id="location-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <!-- Q3 -->
+            <fieldset class="field">
+              <legend class="field-label"><span class="q-num">03</span>Which platforms are you currently using for daily business operations?</legend>
+              <span class="field-hint">Select all that apply (optional — leave blank if none).</span>
+              <div class="check-grid">
+                <label class="check"><input type="checkbox" name="platforms" value="Website"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Website</label>
+                <label class="check"><input type="checkbox" name="platforms" value="Instagram"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Instagram</label>
+                <label class="check"><input type="checkbox" name="platforms" value="Facebook Ads"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Facebook Ads</label>
+                <label class="check"><input type="checkbox" name="platforms" value="TikTok"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>TikTok</label>
+                <label class="check"><input type="checkbox" name="platforms" value="Xiaohongshu"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Xiaohongshu (小红书)</label>
+                <label class="check"><input type="checkbox" name="platforms" value="CRM"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>CRM</label>
+                <label class="check"><input type="checkbox" name="platforms" value="Automation Tools"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Automation Tools</label>
+                <label class="check"><input type="checkbox" name="platforms" value="Content Creator / Influencer"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Content Creator / Influencer</label>
+              </div>
+            </fieldset>
+
+            <!-- Q4 -->
+            <div class="field">
+              <label class="field-label" for="challenges"><span class="q-num">04</span>What are the biggest challenges you currently face in managing your business? <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="challenges-hint">Long answer — a few sentences is perfect.</span>
+              <textarea class="textarea" id="challenges" name="challenges" placeholder="Tell us about the challenges you are currently facing." required maxlength="1500" aria-describedby="challenges-hint challenges-error"></textarea>
+              <div class="char-count" id="challenges-count" aria-hidden="true"></div>
+              <p class="field-error" id="challenges-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <!-- Q5 -->
+            <div class="field">
+              <label class="field-label" for="budget"><span class="q-num">05</span>What is your estimated budget for implementing AI Automation or business solutions? <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="budget-hint">Short answer — an estimate or range is fine.</span>
+              <input class="input" type="text" id="budget" name="budget" placeholder="e.g. RM1,000 / RM3,000 / RM5,000" required aria-describedby="budget-hint budget-error" maxlength="80">
+              <p class="field-error" id="budget-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <!-- Q6 -->
+            <fieldset class="field">
+              <legend class="field-label"><span class="q-num">06</span>Please provide your contact details. <span class="req" aria-hidden="true">*</span></legend>
+              <span class="field-hint">So we can get back to you about your assessment.</span>
+              <div class="field-row">
+                <div class="full">
+                  <label class="sub-label" for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="fullName" name="fullName" placeholder="Your full name" autocomplete="name" required aria-describedby="fullName-error" maxlength="120">
+                  <p class="field-error" id="fullName-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+                </div>
+                <div>
+                  <label class="sub-label" for="whatsapp">WhatsApp Contact Number <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 012-345 6789" autocomplete="tel" inputmode="tel" required aria-describedby="whatsapp-error" maxlength="20">
+                  <p class="field-error" id="whatsapp-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+                </div>
+                <div>
+                  <label class="sub-label" for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="email" id="email" name="email" placeholder="name@company.com" autocomplete="email" inputmode="email" required aria-describedby="email-error" maxlength="160">
+                  <p class="field-error" id="email-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q7 -->
+            <div class="field">
+              <label class="field-label" for="preferredDate"><span class="q-num">07</span>What is your preferred consultation date? <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="date-hint">This is your preference only — it is not a confirmed appointment. We’ll contact you to arrange a suitable time.</span>
+              <input class="input" type="date" id="preferredDate" name="preferredDate" required aria-describedby="date-hint preferredDate-error">
+              <p class="field-error" id="preferredDate-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <!-- Honeypot: hidden from people, catches simple spam bots -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+              <label for="company_website">Leave this field empty</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- ============ 3. SUBMISSION ============ -->
+            <button class="btn btn-primary btn-block" type="submit">Submit Assessment <i data-icon="arrow" class="icon-arrow"></i></button>
+            <p class="form-footnote">Your information is used only to review your assessment and contact you about it.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/form-submit.js"></script>
+  <script src="js/assessment-form.js"></script>
+</body>
+</html>
