@@ -51,6 +51,8 @@
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     filter: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/>',
+    expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+    whatsappflow: '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/>',
     briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
   };
 
@@ -153,7 +155,7 @@
     el.outerHTML =
       '<footer class="site-footer">' +
       '<div class="container">' +
-      '<div class="footer-grid">' +
+      '<div class="footer-top">' +
       '<div class="footer-brand">' + logoHTML() +
       '<p class="tagline">' + (cfg.brand.tagline || "") + "</p>" +
       "<p>" + (cfg.brand.description || "") + "</p></div>" +
@@ -161,9 +163,10 @@
       '<div class="footer-col"><h4>Solutions</h4><ul>' +
       '<li><a href="ai-solutions.html">AI Flow &amp; Sequence Design</a></li>' +
       '<li><a href="website-development.html">Website Development</a></li>' +
-      '<li><a href="assessment.html">Business Assessment</a></li></ul></div>' +
+      '<li><a href="assessment.html">Business Assessment</a></li>' +
+      '<li><a href="about.html">About Jasmine</a></li></ul></div>' +
       '<div class="footer-col"><h4>Contact</h4><ul class="footer-contact">' + contactItem("whatsapp") + contactItem("email") + "</ul>" +
-      '<a class="btn btn-primary btn-sm mt-6" href="' + CTA.href + '">' + CTA.label + "</a></div>" +
+      '<a class="btn btn-light btn-sm mt-6" href="' + CTA.href + '">' + CTA.label + "</a></div>" +
       "</div>" +
       '<div class="footer-bottom"><span>&copy; ' + year + " Jasmine AI Solutions. All rights reserved.</span><span>Based in Malaysia</span></div>" +
       "</div></footer>";

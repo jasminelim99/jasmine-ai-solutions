@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -17,45 +17,35 @@
   <div data-component="header"></div>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="assessment-title">
-      <img class="hero-leaf hero-leaf--left" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
+    <section class="hero" aria-labelledby="assessment-title">
       <div class="container assessment-layout">
 
         <!-- ============ 1. INTRODUCTION ============ -->
-        <aside class="assessment-intro">
+        <aside class="assessment-intro reveal">
           <p class="eyebrow">Let’s Understand Your Business</p>
-          <h1 id="assessment-title">Get Your Business Assessment.</h1>
+          <h1 id="assessment-title">Get Your Business <em>Assessment.</em></h1>
           <p class="lead">Every business is different.</p>
           <p class="lead">Tell us about your business, current challenges and goals. This will help us understand your requirements and explore suitable AI or digital solutions.</p>
           <span class="time-chip"><i data-icon="clock"></i> Estimated completion time: approximately 3–5 minutes</span>
 
-          <div class="mini-steps">
-            <div class="mini-step">
-              <span class="ms-icon"><i data-icon="clipboard"></i></span>
-              <div><strong>1. Fill in the assessment</strong><span>Seven short questions about your business.</span></div>
-            </div>
-            <div class="mini-step">
-              <span class="ms-icon"><i data-icon="search"></i></span>
-              <div><strong>2. We review your needs</strong><span>We look at your answers and current challenges.</span></div>
-            </div>
-            <div class="mini-step">
-              <span class="ms-icon"><i data-icon="message"></i></span>
-              <div><strong>3. We get in touch</strong><span>To explore suitable solutions together.</span></div>
-            </div>
-          </div>
+          <ol class="mini-steps">
+            <li class="mini-step"><span class="ms-num">01</span><div><strong>Fill in the assessment</strong><span>Seven short questions about your business.</span></div></li>
+            <li class="mini-step"><span class="ms-num">02</span><div><strong>We review your needs</strong><span>We look at your answers and current challenges.</span></div></li>
+            <li class="mini-step"><span class="ms-num">03</span><div><strong>We get in touch</strong><span>To explore suitable solutions together.</span></div></li>
+          </ol>
 
-          <!-- Workspace photo: replace assets/images/stock/assessment-workspace.jpg (or change src) at any time. -->
-          <figure class="photo-card" style="--focus: 50% 60%">
+          <!-- Workspace photo: replace assets/images/stock/assessment-workspace.jpg to update -->
+          <figure class="media media--landscape media--warm mt-7" style="--focus: 50% 60%">
             <img src="assets/images/stock/assessment-workspace.jpg" alt="Minimalist workspace with a laptop, coffee mug, notebook and fresh flowers" width="1800" height="1350" loading="lazy">
-            <div class="float-card">
-              <img src="assets/images/founder-portrait.jpg" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 15%">
-              <span><strong>Your answers are reviewed by Jasmine</strong><small>Founder, Jasmine AI Solutions</small></span>
-            </div>
           </figure>
+          <div class="reviewer">
+            <img src="assets/images/founder-avatar.jpg" alt="" width="52" height="52">
+            <div><strong>Your answers are reviewed by Jasmine</strong><small>Founder, Jasmine AI Solutions</small></div>
+          </div>
         </aside>
 
         <!-- ============ 2. FORM ============ -->
-        <div class="form-card">
+        <div class="form-card reveal">
           <div id="form-success" class="form-success" aria-live="polite">
             <div class="success-icon"><i data-icon="check"></i></div>
             <h2>Thank you for completing your business assessment!</h2>
@@ -66,7 +56,7 @@
           <form id="assessment-form" novalidate aria-labelledby="form-title">
             <header>
               <h2 id="form-title">Business Assessment Form</h2>
-              <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+              <p>All questions are required (<span class="req" aria-hidden="true">*</span>).</p>
             </header>
 
             <div id="form-alert" class="form-alert" aria-live="polite"></div>
@@ -75,7 +65,7 @@
             <div class="field">
               <label class="field-label" for="industry"><span class="q-num">01</span>What industry is your business in? <span class="req" aria-hidden="true">*</span></label>
               <span class="field-hint" id="industry-hint">Short answer.</span>
-              <input class="input" type="text" id="industry" name="industry" placeholder="e.g. Beauty &amp; Wellness / F&amp;B / Retail" autocomplete="organization-title" required aria-describedby="industry-hint industry-error" maxlength="120">
+              <input class="input" type="text" id="industry" name="industry" placeholder="e.g. Beauty &amp; Wellness / F&amp;B / Retail" required aria-describedby="industry-hint industry-error" maxlength="120">
               <p class="field-error" id="industry-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
             </div>
 
@@ -87,27 +77,20 @@
               <p class="field-error" id="location-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
             </div>
 
-            <!-- Q3 (required) -->
+            <!-- Q3 (required, multiple selections) -->
             <fieldset class="field" id="platforms-field" aria-describedby="platforms-hint platforms-error">
               <legend class="field-label"><span class="q-num">03</span>Which platforms are you currently using for your daily business operations? <span class="req" aria-hidden="true">*</span></legend>
-              <span class="field-hint" id="platforms-hint">Select all that apply. Choose “None of the above” if you don’t use any of these yet.</span>
+              <span class="field-hint" id="platforms-hint">Select all that apply — at least one is required.</span>
               <div class="check-grid">
-                <label class="check"><input type="checkbox" name="platforms" value="Website"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Website</label>
-                <label class="check"><input type="checkbox" name="platforms" value="WhatsApp Business"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>WhatsApp Business</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Instagram"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Instagram</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Facebook / Facebook Ads"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Facebook / Facebook Ads</label>
-                <label class="check"><input type="checkbox" name="platforms" value="TikTok"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>TikTok</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Xiaohongshu"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Xiaohongshu (小红书)</label>
-                <label class="check"><input type="checkbox" name="platforms" value="CRM System"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>CRM System</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Automation Tools"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Automation Tools</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Content Creator / Influencer"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Content Creator / Influencer</label>
-                <label class="check"><input type="checkbox" name="platforms" value="Other" data-other><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Other (Please specify)</label>
-                <label class="check check--exclusive"><input type="checkbox" name="platforms" value="None of the above" data-exclusive><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>None of the above</label>
-              </div>
-              <div class="other-detail" id="other-detail" hidden>
-                <label class="sub-label" for="platformsOther">Please specify other platforms <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" type="text" id="platformsOther" name="platformsOther" placeholder="e.g. Shopee, Lazada, Google Business Profile" maxlength="160" aria-describedby="platformsOther-error">
-                <p class="field-error" id="platformsOther-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+                  <label class="check"><input type="checkbox" name="platforms" value="Website"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Website</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="WhatsApp Business"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>WhatsApp Business</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="Instagram"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Instagram</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="Facebook / Facebook Ads"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Facebook / Facebook Ads</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="TikTok"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>TikTok</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="Xiaohongshu"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Xiaohongshu (小红书)</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="CRM System"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>CRM System</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="Automation Tools"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Automation Tools</label>
+                  <label class="check"><input type="checkbox" name="platforms" value="Content Creator / Influencer"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Content Creator / Influencer</label>
               </div>
               <p class="field-error" id="platforms-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
             </fieldset>
@@ -135,17 +118,17 @@
               <span class="field-hint">So we can get back to you about your assessment.</span>
               <div class="field-row">
                 <div class="full">
-                  <label class="sub-label" for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <label class="sub-label" for="fullName">Full Name</label>
                   <input class="input" type="text" id="fullName" name="fullName" placeholder="Your full name" autocomplete="name" required aria-describedby="fullName-error" maxlength="120">
                   <p class="field-error" id="fullName-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
                 </div>
                 <div>
-                  <label class="sub-label" for="whatsapp">WhatsApp Contact Number <span class="req" aria-hidden="true">*</span></label>
+                  <label class="sub-label" for="whatsapp">WhatsApp Contact Number</label>
                   <input class="input" type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 012-345 6789" autocomplete="tel" inputmode="tel" required aria-describedby="whatsapp-error" maxlength="20">
                   <p class="field-error" id="whatsapp-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
                 </div>
                 <div>
-                  <label class="sub-label" for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <label class="sub-label" for="email">Email Address</label>
                   <input class="input" type="email" id="email" name="email" placeholder="name@company.com" autocomplete="email" inputmode="email" required aria-describedby="email-error" maxlength="160">
                   <p class="field-error" id="email-error" style="display:none"><i data-icon="alert" class="icon-sm"></i><span></span></p>
                 </div>

@@ -35,7 +35,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Editing content
 - FAQ: edit the `.faq-item` blocks in `index.html`.
-- Founder text and photos: the `#about-founder` section in `index.html`; the images are `assets/images/founder-*.jpg`.
+- Founder text and photos: the `#founder` section in `index.html` and the `about.html` page; the images are `assets/images/founder-*.jpg`.
 - Brand colours and fonts: `css/tokens.css`.
 
 ## Photos (all replaceable)
@@ -43,10 +43,13 @@ To swap a photo, overwrite the file with your own image under the same name, or 
 
 | File | Used on | Source |
 |---|---|---|
-| `assets/images/founder-hero.jpg`, `founder-portrait.jpg` | Founder sections, About page, Assessment | Jasmine’s own portrait |
-| `assets/images/stock/home-business-owner.jpg` | Homepage hero | Unsplash photo `1598257006458-087169a1f08d` |
+| `assets/images/founder-hero.jpg`, `founder-portrait.jpg`, `founder-avatar.jpg` | Homepage hero and founder section, About page, founder strips, Assessment reviewer | Jasmine’s own portrait (lavender backdrop warmed to cream; the person is unchanged) |
+| `assets/images/founder-original.jpg` | Not used on the site | The untouched original portrait, kept so the backdrop change can be undone |
+| `assets/images/system/ai-workflow-canvas.jpg` | AI page showcase, homepage and About service cards | Jasmine’s own workflow canvas screenshot |
+| `assets/images/system/ai-assistant-workspace.jpg` | AI page “Inside the System” | Jasmine’s own AI assistant workspace screenshot (phone number blurred) |
 | `assets/images/stock/assessment-workspace.jpg` | Business Assessment | Unsplash photo `1501504905252-473c47e087f8` |
-| `assets/images/stock/ai-dashboard-laptop.jpg` | AI Flow & Sequence Design hero | Unsplash photo `1504868584819-f8e8b4b6d7e3` |
-| `assets/images/stock/website-design-laptop.jpg` | Website Development hero | Unsplash photo `1499951360447-b19be8fe80f5` |
+| `assets/images/stock/website-design-laptop.jpg` | Website Development hero, homepage and About service cards | Unsplash photo `1499951360447-b19be8fe80f5` |
+
+The two system screenshots were trimmed only at the edges (the iPad home bar and a thin top line). To replace them, use screenshots of a similar width; captions are in `ai-solutions.html`.
 
 The stock photos are free under the Unsplash License, which needs no attribution. Their originals are at `https://images.unsplash.com/photo-<id>`.

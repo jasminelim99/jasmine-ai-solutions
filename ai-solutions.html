@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Flow &amp; Sequence Design | Jasmine AI Solutions</title>
-  <meta name="description" content="Structured AI-powered conversations and follow-up sequences that help SMEs manage enquiries, communicate with customers and streamline repetitive workflows.">
+  <meta name="description" content="See how AI Flow Design and Sequence Design work in practice: structured AI conversations and follow-up workflows that help SMEs manage enquiries and customer communication.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -19,11 +19,7 @@
   <main id="main">
 
     <!-- ============ 1. HERO ============ -->
-    <!-- Hero photo: replace assets/images/stock/ai-dashboard-laptop.jpg (or change src) at any time. -->
-    <section class="hero hero--photo" aria-labelledby="ai-title">
-      <figure class="hero-media" style="--focus: 60% 50%">
-        <img src="assets/images/stock/ai-dashboard-laptop.jpg" alt="Laptop displaying a business workflow dashboard" width="1800" height="1192" fetchpriority="high">
-      </figure>
+    <section class="hero hero--stack" aria-labelledby="ai-title">
       <div class="container">
         <div class="hero-copy reveal">
           <p class="eyebrow">Our AI Solutions</p>
@@ -31,27 +27,111 @@
           <p class="lead">Design structured AI-powered conversations and follow-up sequences that help businesses manage enquiries, communicate with customers and streamline repetitive workflows.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
-            <a class="btn btn-secondary" href="#what-we-offer">What We Offer</a>
+            <a class="btn btn-secondary" href="#inside-the-system">See the System</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Real screenshot A: replace assets/images/system/ai-workflow-canvas.jpg to update -->
+      <div class="hero-showcase" id="inside-the-system">
+        <div class="container">
+          <figure class="reveal">
+            <div class="screen-frame">
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a href="assets/images/system/ai-workflow-canvas.jpg" target="_blank" rel="noopener" aria-label="Open the workflow canvas screenshot at full size">
+                <img src="assets/images/system/ai-workflow-canvas.jpg" alt="Workflow canvas in Jasmine’s AI system: a scheduled first message connects to two AI follow-up nodes, each with its own prompt and timing, then to a node that changes the conversation into the Beauty Centre WhatsApp flow" width="2387" height="1292" fetchpriority="high">
+              </a>
+            </div>
+            <figcaption class="shot-caption">
+              <span><strong>AI Flow &amp; Workflow Design.</strong> Actual screenshot of Jasmine’s workflow canvas, shown with an example beauty-centre follow-up flow.</span>
+              <a class="enlarge" href="assets/images/system/ai-workflow-canvas.jpg" target="_blank" rel="noopener"><i data-icon="expand"></i> View full size</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ 2. WHAT WE OFFER ============ -->
-    <section class="section section--white" id="what-we-offer" aria-labelledby="offer-title">
+    <!-- ============ 2. SEE HOW AI WORKFLOWS CAN WORK (real screenshots) ============ -->
+    <section class="section section--paper" style="padding-top: var(--space-7)" aria-labelledby="demo-title">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">What We Offer</p>
-          <h2 id="offer-title">AI Flow &amp; Sequence Design.</h2>
-          <p>Two complementary service areas that bring structure to how your business communicates with customers.</p>
+
+
+        <div class="shot-block">
+        <header class="sec-head reveal">
+            <div class="sec-index"><b>01</b> Inside the System</div>
+            <div>
+              <h2 id="demo-title">See How AI Workflows Can Work.</h2>
+              <p>Explore practical examples of AI conversations and structured business workflows — taken directly from the system Jasmine uses to design them.</p>
+            </div>
+          </header>
+          <div class="shot-head reveal">
+            <div>
+              <span class="tag-label">AI Flow &amp; Workflow Design · shown above</span>
+              <h3>Where follow-up workflows are designed and connected.</h3>
+            </div>
+            <p>The workflow canvas maps each step of a customer’s journey, from the first message to timed AI follow-ups and the hand-off into a WhatsApp flow.</p>
+          </div>
+        <ol class="shot-notes reveal" aria-label="What the workflow canvas shows">
+          <li><b>01</b><strong>Workflow canvas</strong><span>Each step of the customer journey is laid out visually, so the flow is easy to review and adjust.</span></li>
+          <li><b>02</b><strong>Connected automation nodes</strong><span>Nodes are linked in order: a first message, AI follow-up stages, then the next action.</span></li>
+          <li><b>03</b><strong>Scheduling &amp; follow-up timing</strong><span>Every node has its own timing, so follow-ups are sent at planned intervals.</span></li>
+          <li><b>04</b><strong>WhatsApp workflow management</strong><span>A “Change Flow” step moves the conversation into the right WhatsApp flow.</span></li>
+        </ol>
         </div>
+
+        <div class="shot-block">
+
+
+          <div class="shot-head reveal">
+            <div>
+              <span class="tag-label">AI Business Assistant &amp; Sequence Design</span>
+              <h3>Where the AI assistant is configured and connected.</h3>
+            </div>
+            <p>The assistant workspace brings together the WhatsApp connection, the flows for different business types, and the prompts that shape how the AI assistant responds.</p>
+          </div>
+
+          <!-- Real screenshot B: replace assets/images/system/ai-assistant-workspace.jpg to update -->
+          <figure class="reveal">
+            <div class="screen-frame">
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a href="assets/images/system/ai-assistant-workspace.jpg" target="_blank" rel="noopener" aria-label="Open the assistant workspace screenshot at full size">
+                <img src="assets/images/system/ai-assistant-workspace.jpg" alt="AI assistant workspace in Jasmine’s system: WhatsApp connection status, a list of WhatsApp flows, system and user prompt libraries for a beauty sales assistant, and buttons for Sequences Design and Workflows" width="2387" height="1300" loading="lazy">
+              </a>
+            </div>
+            <figcaption class="shot-caption">
+              <span><strong>AI Business Assistant &amp; Sequence Design.</strong> Actual screenshot of Jasmine’s assistant workspace, shown with an example beauty-centre configuration.</span>
+              <a class="enlarge" href="assets/images/system/ai-assistant-workspace.jpg" target="_blank" rel="noopener"><i data-icon="expand"></i> View full size</a>
+            </figcaption>
+          </figure>
+
+          <ol class="shot-notes reveal" aria-label="What the assistant workspace shows">
+            <li><b>01</b><strong>WhatsApp connection &amp; flows</strong><span>Connect WhatsApp, then organise separate flows for different businesses or services.</span></li>
+            <li><b>02</b><strong>System &amp; user prompts</strong><span>Prompt libraries define the assistant’s role, objectives and how it handles enquiries.</span></li>
+            <li><b>03</b><strong>AI assistant configuration</strong><span>Settings, Q&amp;A, data collection and assignment tools shape the assistant’s behaviour.</span></li>
+            <li><b>04</b><strong>Sequences &amp; workflows</strong><span>Follow-up sequences and workflows are designed alongside the assistant they support.</span></li>
+          </ol>
+
+          <p class="note reveal"><i data-icon="info"></i>These are screenshots of Jasmine’s own working environment, shown with example configurations. Every client’s flows, prompts and connections are planned and set up around their own business.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. WHAT WE OFFER ============ -->
+    <section class="section" id="what-we-offer" aria-labelledby="offer-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>02</b> What We Offer</div>
+          <div>
+            <h2 id="offer-title">AI Flow &amp; Sequence Design.</h2>
+            <p>Two complementary services that bring structure to how your business communicates with customers.</p>
+          </div>
+        </header>
         <div class="grid grid-2">
-          <article class="service-card reveal">
-            <img class="corner-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-            <span class="num">01</span>
-            <span class="icon-badge"><i data-icon="bot"></i></span>
-            <h3>AI Flow Design</h3>
-            <p>Design structured AI conversation flows to help businesses respond to customer enquiries, provide relevant information and guide customers through their journey.</p>
+          <article class="card reveal">
+            <span class="ico"><i data-icon="bot"></i></span>
+            <span class="idx">01</span>
+            <h3 style="font-size:var(--fs-h3)">AI Flow Design</h3>
+            <p style="margin-bottom:var(--space-6)">Design structured AI conversation flows to help businesses respond to customer enquiries, provide relevant information and guide customers through their journey.</p>
             <p class="list-label">Possible applications</p>
             <ul class="check-list">
               <li>Customer Enquiry Handling</li>
@@ -61,12 +141,11 @@
               <li>Human Handover Flow</li>
             </ul>
           </article>
-          <article class="service-card reveal">
-            <img class="corner-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-            <span class="num">02</span>
-            <span class="icon-badge"><i data-icon="sequence"></i></span>
-            <h3>Sequence Design</h3>
-            <p>Plan structured follow-up sequences to help businesses maintain communication with potential customers and manage their customer journey.</p>
+          <article class="card reveal">
+            <span class="ico"><i data-icon="sequence"></i></span>
+            <span class="idx">02</span>
+            <h3 style="font-size:var(--fs-h3)">Sequence Design</h3>
+            <p style="margin-bottom:var(--space-6)">Plan structured follow-up sequences to help businesses maintain communication with potential customers and manage their customer journey.</p>
             <p class="list-label">Possible applications</p>
             <ul class="check-list">
               <li>New Enquiry Follow-up</li>
@@ -80,143 +159,62 @@
       </div>
     </section>
 
-    <!-- ============ 3. HOW IT HELPS ============ -->
-    <section class="section" aria-labelledby="helps-title">
+    <!-- ============ 4. HOW IT HELPS ============ -->
+    <section class="section section--paper" aria-labelledby="helps-title">
       <div class="container">
-        <div class="section-head section-head--row reveal">
-          <div>
-            <p class="eyebrow">How It Helps Your Business</p>
-            <h2 id="helps-title">From Manual Communication to Structured Workflows.</h2>
-          </div>
-        </div>
-        <div class="grid grid-4">
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="repeat"></i></span>
-            <h3>Reduce Repetitive Responses</h3>
-            <p>Common questions can be answered consistently, so your team spends less time typing the same replies.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="clipboard"></i></span>
-            <h3>Improve Enquiry Management</h3>
-            <p>Enquiries follow a clear structure, making it easier to understand what each customer needs.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="calendar"></i></span>
-            <h3>Maintain Consistent Follow-ups</h3>
-            <p>Planned sequences help make sure potential customers hear from you at the right moments.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="heart"></i></span>
-            <h3>Create Better Customer Experiences</h3>
-            <p>Clear, timely communication — with a person stepping in whenever it matters.</p>
-          </article>
-        </div>
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>03</b> How It Helps</div>
+          <div><h2 id="helps-title">From Manual Communication to Structured Workflows.</h2></div>
+        </header>
+        <ul class="rule-grid reveal">
+          <li><span class="ico"><i data-icon="repeat"></i></span><div><h3>Reduce Repetitive Responses</h3><p>Common questions can be answered consistently, so your team spends less time typing the same replies.</p></div></li>
+          <li><span class="ico"><i data-icon="clipboard"></i></span><div><h3>Improve Enquiry Management</h3><p>Enquiries follow a clear structure, making it easier to understand what each customer needs.</p></div></li>
+          <li><span class="ico"><i data-icon="calendar"></i></span><div><h3>Maintain Consistent Follow-ups</h3><p>Planned sequences help make sure potential customers hear from you at the right moments.</p></div></li>
+          <li><span class="ico"><i data-icon="heart"></i></span><div><h3>Create Better Customer Experiences</h3><p>Clear, timely communication — with a person stepping in whenever it matters.</p></div></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ 4. WORKFLOW VISUAL ============ -->
+    <!-- ============ 5. WORKFLOW VISUAL ============ -->
     <section class="section section--beige" aria-labelledby="journey-title">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">Workflow Visual</p>
-          <h2 id="journey-title">A More Structured Customer Journey.</h2>
-          <p>An example of how an enquiry can move through a planned flow.</p>
-        </div>
-        <ol class="journey reveal" style="list-style:none;padding:0;margin:0">
-          <li class="journey-step">
-            <span class="stage">Step 1</span>
-            <span class="icon-badge"><i data-icon="message"></i></span>
-            <h3>Customer Enquiry</h3>
-            <p>A customer reaches out with a question.</p>
-          </li>
-          <li class="journey-step">
-            <span class="stage">Step 2</span>
-            <span class="icon-badge"><i data-icon="bot"></i></span>
-            <h3>AI Conversation</h3>
-            <p>A structured flow responds and shares relevant information.</p>
-          </li>
-          <li class="journey-step">
-            <span class="stage">Step 3</span>
-            <span class="icon-badge"><i data-icon="target"></i></span>
-            <h3>Customer Requirement</h3>
-            <p>Key details help clarify what the customer needs.</p>
-          </li>
-          <li class="journey-step">
-            <span class="stage">Step 4</span>
-            <span class="icon-badge"><i data-icon="sequence"></i></span>
-            <h3>Follow-up Sequence</h3>
-            <p>Planned follow-ups keep the conversation going.</p>
-          </li>
-          <li class="journey-step is-human">
-            <span class="stage">Step 5</span>
-            <span class="icon-badge"><i data-icon="user"></i></span>
-            <h3>Human Assistance When Needed</h3>
-            <p>Your team steps in for anything that needs a personal touch.</p>
-          </li>
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>04</b> Workflow Visual</div>
+          <div>
+            <h2 id="journey-title">A More Structured Customer Journey.</h2>
+            <p>An example of how an enquiry can move through a planned flow.</p>
+          </div>
+        </header>
+        <ol class="journey reveal">
+          <li class="journey-step"><span class="stage">Step 1</span><span class="ico"><i data-icon="message"></i></span><h3>Customer Enquiry</h3><p>A customer reaches out with a question.</p></li>
+          <li class="journey-step"><span class="stage">Step 2</span><span class="ico"><i data-icon="bot"></i></span><h3>AI Conversation</h3><p>A structured flow responds and shares relevant information.</p></li>
+          <li class="journey-step"><span class="stage">Step 3</span><span class="ico"><i data-icon="target"></i></span><h3>Customer Requirement</h3><p>Key details help clarify what the customer needs.</p></li>
+          <li class="journey-step"><span class="stage">Step 4</span><span class="ico"><i data-icon="sequence"></i></span><h3>Follow-up Sequence</h3><p>Planned follow-ups keep the conversation going.</p></li>
+          <li class="journey-step is-human"><span class="stage">Step 5</span><span class="ico"><i data-icon="user"></i></span><h3>Human Assistance When Needed</h3><p>Your team steps in for anything that needs a personal touch.</p></li>
         </ol>
-        <p class="disclaimer reveal"><i data-icon="info"></i>This is a conceptual example. Each workflow is planned around your business, and the tools and connections involved are agreed and set up as part of a project.</p>
-      </div>
-    </section>
+        <p class="note reveal"><i data-icon="info"></i>A conceptual example. The tools and connections in each workflow are agreed and set up as part of a project.</p>
 
-    <!-- ============ 5. AI DEMO / PORTFOLIO (reserved) ============ -->
-    <!-- Live version: set SITE_CONFIG.features.aiDemos = true and add real demos below. -->
-    <section class="section" id="ai-demos" data-feature="aiDemos" hidden aria-labelledby="demo-title">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow">AI Demo</p>
-          <h2 id="demo-title">See How AI Workflows Can Work.</h2>
-          <p>Explore practical examples of AI conversations and structured business workflows.</p>
-        </div>
-        <div class="grid grid-3">
-          <!-- Example card:
-          <article class="preview-card">
-            <div class="preview-screen"><img src="assets/images/demos/demo-1.jpg" alt="Describe the demo"></div>
-            <div class="preview-meta"><h3>Demo title</h3><small>Short description</small></div>
-          </article> -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Placeholder shown while demos are being prepared -->
-    <section class="section" data-feature-fallback="aiDemos" aria-labelledby="demo-ph-title">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">AI Demo</p>
-          <h2 id="demo-ph-title">See How AI Workflows Can Work.</h2>
-          <p>Explore practical examples of AI conversations and structured business workflows.</p>
-        </div>
-        <div class="placeholder-grid reveal">
-          <div class="placeholder-slot">
-            <div class="ph-media"><i data-icon="message"></i></div>
+        <!-- Future demos: set SITE_CONFIG.features.aiDemos = true and add videos / interactive demos inside this block -->
+        <div data-feature="aiDemos" hidden><!-- Live demo content goes here --></div>
+        <div class="coming-soon reveal" data-feature-fallback="aiDemos">
+          <div>
             <span class="status-pill">Coming Soon</span>
-            <h3>AI Conversation Demo</h3>
-            <p>A walkthrough of a structured enquiry conversation.</p>
+            <h3 class="mt-5">Video Walkthroughs &amp; Interactive Demos</h3>
+            <p>Short walkthroughs of AI conversations and follow-up sequences will be added here.</p>
           </div>
-          <div class="placeholder-slot">
-            <div class="ph-media"><i data-icon="flow"></i></div>
-            <span class="status-pill">Coming Soon</span>
-            <h3>Workflow Screenshots</h3>
-            <p>Examples of planned conversation and follow-up flows.</p>
-          </div>
-          <div class="placeholder-slot">
-            <div class="ph-media"><i data-icon="play"></i></div>
-            <span class="status-pill">Coming Soon</span>
-            <h3>Video Walkthrough</h3>
-            <p>A short video explaining how a sequence works.</p>
-          </div>
+          <a class="text-link" href="assessment.html">Discuss your workflow instead <i data-icon="arrow"></i></a>
         </div>
       </div>
     </section>
 
     <!-- Founder strip -->
-    <section class="section section--tight section--white" aria-label="About the founder">
+    <section class="section section--tight" aria-label="About the founder">
       <div class="container">
         <div class="founder-strip reveal">
-          <img src="assets/images/founder-portrait.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="120" height="120" loading="lazy">
+          <img src="assets/images/founder-avatar.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="96" height="96" loading="lazy">
           <div>
-            <p class="eyebrow">Personalised Guidance</p>
             <p class="fs-quote">“My focus is on understanding real business challenges and developing practical solutions that support business growth.”</p>
-            <p class="fs-by">— Jasmine, Founder</p>
+            <p class="fs-by">Jasmine, Founder</p>
           </div>
           <a class="btn btn-secondary" href="about.html">More About Jasmine</a>
         </div>
@@ -224,10 +222,10 @@
     </section>
 
     <!-- ============ 6. CTA ============ -->
-    <section class="section section--tight" aria-labelledby="cta-title">
+    <section class="section section--flush-top" aria-labelledby="cta-title">
       <div class="container">
-        <div class="cta-band reveal">
-          <img class="cta-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
+        <div class="cta reveal">
+          <img class="leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
           <div>
             <p class="eyebrow">Next Step</p>
             <h2 id="cta-title">Let’s Identify Opportunities in Your Business.</h2>

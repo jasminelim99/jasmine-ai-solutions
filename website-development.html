@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -19,53 +19,58 @@
   <main id="main">
 
     <!-- ============ 1. HERO ============ -->
-    <!-- Hero photo: replace assets/images/stock/website-design-laptop.jpg (or change src) at any time. -->
-    <section class="hero hero--photo" aria-labelledby="web-title">
-      <figure class="hero-media" style="--focus: 62% 60%">
-        <img src="assets/images/stock/website-design-laptop.jpg" alt="Laptop and desktop screen displaying a professional website design on a bright desk with plants" width="1800" height="1200" fetchpriority="high">
-      </figure>
+    <section class="hero page-hero" aria-labelledby="web-title">
       <div class="container">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Digital Presence</p>
-          <h1 id="web-title">Build a Professional <em>Online Presence</em> for Your Business.</h1>
-          <p class="lead">Create a website that introduces your business, showcases your services and makes it easier for potential customers to connect with you.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
-            <a class="btn btn-secondary" href="#website-solutions">Website Solutions</a>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Digital Presence</p>
+            <h1 id="web-title">Build a Professional <em>Online Presence</em> for Your Business.</h1>
+            <p class="lead">Create a website that introduces your business, showcases your services and makes it easier for potential customers to connect with you.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
+              <a class="btn btn-secondary" href="#website-solutions">Website Solutions</a>
+            </div>
           </div>
+          <!-- Hero photo: replace assets/images/stock/website-design-laptop.jpg to update -->
+          <figure class="portrait reveal" style="max-width:none">
+            <div class="media media--portrait media--warm" style="--focus: 58% 55%">
+              <img src="assets/images/stock/website-design-laptop.jpg" alt="Laptop and desktop screen displaying a professional website design on a bright desk with plants" width="1800" height="1200" fetchpriority="high">
+            </div>
+            <img class="leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ============ 2. WEBSITE SOLUTIONS ============ -->
-    <section class="section section--white" id="website-solutions" aria-labelledby="solutions-title">
+    <section class="section section--paper" id="website-solutions" aria-labelledby="solutions-title">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">Website Solutions</p>
-          <h2 id="solutions-title">Website Solutions for Your Business.</h2>
-          <p>Choose the format that fits what you want your website to do.</p>
-        </div>
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>01</b> Website Solutions</div>
+          <div>
+            <h2 id="solutions-title">Website Solutions for Your Business.</h2>
+            <p>Choose the format that fits what you want your website to do.</p>
+          </div>
+        </header>
         <div class="grid grid-2">
-          <article class="service-card reveal">
-            <img class="corner-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-            <span class="num">01</span>
-            <span class="icon-badge"><i data-icon="monitor"></i></span>
-            <h3>Business Website</h3>
-            <p>A professional website that helps customers understand your business, explore your services and find the information they need.</p>
+          <article class="card reveal">
+            <span class="ico"><i data-icon="monitor"></i></span>
+            <span class="idx">01</span>
+            <h3 style="font-size:var(--fs-h3)">Business Website</h3>
+            <p style="margin-bottom:var(--space-6)">A professional website that helps customers understand your business, explore your services and find the information they need.</p>
             <p class="list-label">Possible sections</p>
-            <div class="tag-list">
+            <div class="tag-list" style="margin-bottom:0">
               <span class="tag">Homepage</span><span class="tag">About Us</span><span class="tag">Services</span>
               <span class="tag">Portfolio</span><span class="tag">FAQ</span><span class="tag">Contact Information</span>
             </div>
           </article>
-          <article class="service-card reveal">
-            <img class="corner-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-            <span class="num">02</span>
-            <span class="icon-badge"><i data-icon="layout"></i></span>
-            <h3>Landing Page Design</h3>
-            <p>A focused landing page designed around a specific service, campaign or customer enquiry journey.</p>
+          <article class="card reveal">
+            <span class="ico"><i data-icon="layout"></i></span>
+            <span class="idx">02</span>
+            <h3 style="font-size:var(--fs-h3)">Landing Page Design</h3>
+            <p style="margin-bottom:var(--space-6)">A focused landing page designed around a specific service, campaign or customer enquiry journey.</p>
             <p class="list-label">Possible sections</p>
-            <div class="tag-list">
+            <div class="tag-list" style="margin-bottom:0">
               <span class="tag">Clear Headline</span><span class="tag">Service Introduction</span><span class="tag">Key Benefits</span>
               <span class="tag">Customer Enquiry Form</span><span class="tag">WhatsApp Contact CTA</span>
             </div>
@@ -77,41 +82,21 @@
     <!-- ============ 3. WHAT YOUR WEBSITE CAN INCLUDE ============ -->
     <section class="section" aria-labelledby="include-title">
       <div class="container">
-        <div class="section-head section-head--row reveal">
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>02</b> What It Can Include</div>
           <div>
-            <p class="eyebrow">What Your Website Can Include</p>
             <h2 id="include-title">More Than Just a Website.</h2>
+            <p>Each website is planned around your business and what you want visitors to do next.</p>
           </div>
-          <p class="lead" style="max-width:420px;margin:0">Each website is planned around your business and what you want visitors to do next.</p>
-        </div>
-        <div class="feature-row">
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="star"></i></span>
-            <h3>Professional Brand Presentation</h3>
-            <p>A clean, consistent look that reflects your brand.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="phone"></i></span>
-            <h3>Responsive Mobile Design</h3>
-            <p>Designed to read well on mobile, tablet and desktop.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="briefcase"></i></span>
-            <h3>Service Information</h3>
-            <p>Clear pages that explain what you offer.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="clipboard"></i></span>
-            <h3>Customer Enquiry Form</h3>
-            <p>A simple way for visitors to send you their enquiries.</p>
-          </article>
-          <article class="card card--hover reveal">
-            <span class="icon-badge"><i data-icon="whatsapp"></i></span>
-            <h3>WhatsApp Contact Integration</h3>
-            <p>A WhatsApp contact option, set up and tested as part of your project.</p>
-          </article>
-        </div>
-        <p class="disclaimer reveal"><i data-icon="info"></i>Forms and WhatsApp contact options become active once they are configured and connected for your website.</p>
+        </header>
+        <ul class="rule-grid reveal">
+          <li><span class="ico"><i data-icon="star"></i></span><div><h3>Professional Brand Presentation</h3><p>A clean, consistent look that reflects your brand.</p></div></li>
+          <li><span class="ico"><i data-icon="phone"></i></span><div><h3>Responsive Mobile Design</h3><p>Designed to read well on mobile, tablet and desktop.</p></div></li>
+          <li><span class="ico"><i data-icon="briefcase"></i></span><div><h3>Service Information</h3><p>Clear pages that explain what you offer.</p></div></li>
+          <li><span class="ico"><i data-icon="clipboard"></i></span><div><h3>Customer Enquiry Form</h3><p>A simple way for visitors to send you their enquiries.</p></div></li>
+          <li><span class="ico"><i data-icon="whatsapp"></i></span><div><h3>WhatsApp Contact Integration</h3><p>A WhatsApp contact option, set up and tested as part of your project.</p></div></li>
+        </ul>
+        <p class="note reveal"><i data-icon="info"></i>Forms and WhatsApp contact options become active once they are configured and connected for your website.</p>
       </div>
     </section>
 
@@ -119,10 +104,7 @@
     <!-- Real portfolio: set SITE_CONFIG.features.websitePortfolio = true and add completed projects below. -->
     <section class="section section--beige" id="portfolio" data-feature="websitePortfolio" hidden aria-labelledby="portfolio-title">
       <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow">Website Showcase</p>
-          <h2 id="portfolio-title">Designed to Present Your Business Better.</h2>
-        </div>
+        <header class="sec-head"><div class="sec-index"><b>03</b> Website Showcase</div><div><h2 id="portfolio-title">Designed to Present Your Business Better.</h2></div></header>
         <div class="grid grid-3">
           <!-- Example project card:
           <article class="preview-card">
@@ -135,11 +117,13 @@
 
     <section class="section section--beige" data-feature-fallback="websitePortfolio" aria-labelledby="showcase-title">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">Website Showcase</p>
-          <h2 id="showcase-title">Designed to Present Your Business Better.</h2>
-          <p>Neutral design previews showing possible layouts. These are not completed client projects — our portfolio will be added here.</p>
-        </div>
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>03</b> Website Showcase</div>
+          <div>
+            <h2 id="showcase-title">Designed to Present Your Business Better.</h2>
+            <p>Neutral design previews of possible layouts. These are not completed client projects; the portfolio will be added here.</p>
+          </div>
+        </header>
         <div class="grid grid-3">
           <article class="preview-card reveal">
             <div class="preview-screen">
@@ -164,7 +148,7 @@
             <div class="preview-screen">
               <div class="site-mock" aria-hidden="true">
                 <div class="sm-nav"><b></b><span><i></i><i></i><i></i><i></i></span></div>
-                <div class="sm-cards" style="grid-template-columns:repeat(3,1fr);flex:1;padding:12px;background:var(--cream)"><i style="height:auto"></i><i style="height:auto"></i><i style="height:auto"></i></div>
+                <div class="sm-cards" style="flex:1;padding:12px;background:var(--cream)"><i style="height:auto"></i><i style="height:auto"></i><i style="height:auto"></i></div>
                 <div class="sm-cards"><i></i><i></i><i></i></div>
               </div>
             </div>
@@ -175,30 +159,29 @@
     </section>
 
     <!-- ============ HOW IT WORKS ============ -->
-    <section class="section section--white" aria-labelledby="web-how-title">
+    <section class="section" aria-labelledby="web-how-title">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">How It Works</p>
-          <h2 id="web-how-title">From Idea to Online Presence.</h2>
-        </div>
-        <ol class="steps reveal" style="--steps:4;list-style:none;padding:0;margin:0">
-          <li class="step"><span class="step-num"><i data-icon="clipboard"></i></span><div><h3>Business Assessment</h3><p>Share your business, goals and what your website needs to do.</p></div></li>
-          <li class="step"><span class="step-num"><i data-icon="layout"></i></span><div><h3>Planning &amp; Structure</h3><p>Agree on the pages, sections and content.</p></div></li>
-          <li class="step"><span class="step-num"><i data-icon="code"></i></span><div><h3>Design &amp; Develop</h3><p>Build a responsive website around your brand.</p></div></li>
-          <li class="step"><span class="step-num"><i data-icon="rocket"></i></span><div><h3>Review &amp; Launch</h3><p>Review together, refine and go live.</p></div></li>
+        <header class="sec-head reveal">
+          <div class="sec-index"><b>04</b> How It Works</div>
+          <div><h2 id="web-how-title">From Idea to Online Presence.</h2></div>
+        </header>
+        <ol class="steps reveal" style="--steps:4">
+          <li class="step"><span class="step-num">01</span><h3>Business Assessment</h3><p>Share your business, goals and what your website needs to do.</p></li>
+          <li class="step"><span class="step-num">02</span><h3>Planning &amp; Structure</h3><p>Agree on the pages, sections and content.</p></li>
+          <li class="step"><span class="step-num">03</span><h3>Design &amp; Develop</h3><p>Build a responsive website around your brand.</p></li>
+          <li class="step"><span class="step-num">04</span><h3>Review &amp; Launch</h3><p>Review together, refine and go live.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- Founder strip -->
-    <section class="section section--tight" aria-label="About the founder">
+    <section class="section section--flush-top" aria-label="About the founder">
       <div class="container">
         <div class="founder-strip reveal">
-          <img src="assets/images/founder-portrait.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="120" height="120" loading="lazy">
+          <img src="assets/images/founder-avatar.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="96" height="96" loading="lazy">
           <div>
-            <p class="eyebrow">Personalised Guidance</p>
             <p class="fs-quote">“I’m passionate about exploring how AI and digital technology can help businesses work smarter.”</p>
-            <p class="fs-by">— Jasmine, Founder</p>
+            <p class="fs-by">Jasmine, Founder</p>
           </div>
           <a class="btn btn-secondary" href="about.html">More About Jasmine</a>
         </div>
@@ -206,10 +189,10 @@
     </section>
 
     <!-- ============ 5. CTA ============ -->
-    <section class="section section--tight" style="padding-top:0" aria-labelledby="cta-title">
+    <section class="section section--flush-top" aria-labelledby="cta-title">
       <div class="container">
-        <div class="cta-band reveal">
-          <img class="cta-leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
+        <div class="cta reveal">
+          <img class="leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
           <div>
             <p class="eyebrow">Next Step</p>
             <h2 id="cta-title">Ready to Build Your Online Presence?</h2>
