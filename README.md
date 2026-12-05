@@ -1,6 +1,6 @@
 # Jasmine AI Solutions — Website
 
-A four-page static website built on the **Natural Minimalist** design system (Sage Green, Cream, Warm Beige, Deep Green; Playfair Display + DM Sans). It needs no build step or framework.
+A five-page static website (Home, Business Assessment, AI Flow & Sequence Design, Website Development, About Founder) on a lavender design system: Primary Purple #7655D9, Deep Purple #5637B8, Lavender #A994F4, Light Lavender #EEE9FF, Soft Background #F7F4FF, Dark Navy #17152B; Sora headings + DM Sans body. All colours, type and spacing live in `css/tokens.css`. It needs no build step or framework.
 
 ## Pages
 | File | Page |
@@ -20,7 +20,7 @@ js/components.js      Shared header/nav, footer and icon set (same on every page
 js/main.js            Mobile menu, dropdown, FAQ accordion, reveal animations, feature flags
 js/form-submit.js     Form delivery adapter (where to connect a backend, CRM or WhatsApp)
 js/assessment-form.js Assessment validation and UI states
-assets/images/        Founder portrait crops, logo, botanical illustration
+assets/images/        Founder portrait crops, logo, system screenshots
 ```
 
 ## Preview locally
@@ -39,17 +39,15 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - Brand colours and fonts: `css/tokens.css`.
 
 ## Photos (all replaceable)
-To swap a photo, overwrite the file with your own image under the same name, or change the `src` in the page. Each hero photo also has a `--focus` value in its HTML, which sets the part of the photo that stays in view.
+To swap a photo, overwrite the file with your own image under the same name, or change the `src` in the page.
 
 | File | Used on | Source |
 |---|---|---|
-| `assets/images/founder-hero.jpg`, `founder-portrait.jpg`, `founder-avatar.jpg` | Homepage hero and founder section, About page, founder strips, Assessment reviewer | Jasmine’s own portrait (lavender backdrop warmed to cream; the person is unchanged) |
-| `assets/images/founder-original.jpg` | Not used on the site | The untouched original portrait, kept so the backdrop change can be undone |
-| `assets/images/system/ai-workflow-canvas.jpg` | AI page showcase, homepage and About service cards | Jasmine’s own workflow canvas screenshot |
-| `assets/images/system/ai-assistant-workspace.jpg` | AI page “Inside the System” | Jasmine’s own AI assistant workspace screenshot (phone number blurred) |
-| `assets/images/stock/assessment-workspace.jpg` | Business Assessment | Unsplash photo `1501504905252-473c47e087f8` |
-| `assets/images/stock/website-design-laptop.jpg` | Website Development hero, homepage and About service cards | Unsplash photo `1499951360447-b19be8fe80f5` |
+| `assets/images/founder-hero.jpg` | Homepage hero, About page | Jasmine’s own portrait (cropped only, colours unchanged) |
+| `assets/images/founder-portrait.jpg` | Homepage “Meet Jasmine” | Jasmine’s own portrait (cropped only) |
+| `assets/images/founder-avatar.jpg` | Homepage name card, Assessment “Reviewed by Jasmine” | Jasmine’s own portrait (cropped only) |
+| `assets/images/founder-original.jpg` | Not shown on the site | Full original portrait, kept for future crops |
+| `assets/images/system/ai-workflow-canvas.jpg` | Homepage hero, AI page hero and screenshots | Jasmine’s own workflow canvas screenshot |
+| `assets/images/system/ai-assistant-workspace.jpg` | Homepage solutions, AI page screenshots | Jasmine’s own AI assistant workspace screenshot (phone number blurred) |
 
-The two system screenshots were trimmed only at the edges (the iPad home bar and a thin top line). To replace them, use screenshots of a similar width; captions are in `ai-solutions.html`.
-
-The stock photos are free under the Unsplash License, which needs no attribution. Their originals are at `https://images.unsplash.com/photo-<id>`.
+The website “layout previews” are drawn in CSS (`.mock` in `css/styles.css`) and labelled as previews. They are not client projects. To show real projects, set `SITE_CONFIG.features.websitePortfolio = true` in `js/config.js` and add cards to the Portfolio section in `website-development.html`.

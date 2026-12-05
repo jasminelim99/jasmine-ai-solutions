@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jasmine AI Solutions | Practical AI Solutions for Malaysian SMEs</title>
-  <meta name="description" content="Jasmine AI Solutions helps Malaysian SMEs simplify daily operations, streamline workflows and create better customer experiences through practical AI solutions and website development.">
-  <meta property="og:title" content="Jasmine AI Solutions | Work Smarter. Automate Your Business.">
-  <meta property="og:description" content="Practical AI and digital solutions for growing Malaysian SMEs.">
+  <title>Jasmine AI Solutions | Practical AI for Malaysian SMEs</title>
+  <meta name="description" content="Practical AI and digital solutions for Malaysian SMEs: AI flow and sequence design, and professional business websites.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jasmine AI Solutions">
+  <meta property="og:title" content="Jasmine AI Solutions | Practical AI for Malaysian SMEs">
+  <meta property="og:description" content="Practical AI and digital solutions for Malaysian SMEs: AI flow and sequence design, and professional business websites.">
   <meta property="og:image" content="assets/images/founder-hero.jpg">
+  <meta name="theme-color" content="#7655D9">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -21,241 +24,193 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="home-title">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">AI Solutions for Business Growth</p>
-            <h1 id="hero-title">Work Smarter.<br><em>Automate</em> Your Business.</h1>
-            <p class="lead">We help SMEs simplify daily operations, streamline workflows and create better customer experiences through practical AI solutions.</p>
+        <div class="hero-head">
+          <div>
+            <p class="badge"><b>Jasmine AI</b> Work Smarter. Automate Your Business.</p>
+            <h1 id="home-title">Transform the Way You Run Your Business.</h1>
+          </div>
+          <div class="hero-side">
+            <p class="lead">Practical AI and digital solutions for Malaysian SMEs.</p>
             <div class="btn-row">
-              <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
-              <a class="btn btn-secondary" href="ai-solutions.html">Explore Our Solutions</a>
-            </div>
-            <div class="hero-meta">
-              <span><i data-icon="pin"></i>Supporting Malaysian SMEs</span>
-              <span><i data-icon="clock"></i>Assessment takes approx. 3–5 minutes</span>
+              <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow"></i></a>
+              <a class="btn btn-secondary" href="#solutions">Explore Our Solutions</a>
             </div>
           </div>
+        </div>
 
-          <!-- Founder portrait: replace assets/images/founder-hero.jpg to update -->
-          <figure class="portrait reveal">
-            <div class="media media--portrait media--arch" style="--focus: 50% 30%">
-              <img src="assets/images/founder-hero.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="1040" height="1298" fetchpriority="high">
-            </div>
-            <img class="leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-            <figcaption class="portrait-tag"><strong>Jasmine</strong><small>Founder, Jasmine AI Solutions</small></figcaption>
+        <!-- Stage: Jasmine's real portrait + a real screenshot of her workflow canvas -->
+        <div class="stage stage--home">
+          <figure class="stage-portrait">
+            <img src="assets/images/founder-hero.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="1040" height="1300" fetchpriority="high">
           </figure>
+          <div class="stage-side">
+            <div class="name-card">
+              <img src="assets/images/founder-avatar.jpg" alt="" width="40" height="40">
+              <div><strong>Jasmine</strong><small>Founder, Jasmine AI Solutions</small></div>
+            </div>
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Real workflow canvas</span></div>
+              <img src="assets/images/system/ai-workflow-canvas.jpg" alt="Jasmine’s workflow canvas: an example beauty-centre follow-up flow with connected AI nodes and timing settings" width="2387" height="1292" fetchpriority="high">
+            </div>
+            <div class="chip-row">
+              <a class="chip" href="ai-solutions.html"><span class="chip-ico"><i data-icon="flow"></i></span>AI Flow &amp; Sequence Design</a>
+              <a class="chip" href="website-development.html"><span class="chip-ico"><i data-icon="monitor"></i></span>Website Development</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="container">
-      <ul class="value-row reveal" aria-label="What we help with">
-        <li><i data-icon="layers"></i>Simplify<br>Operations</li>
-        <li><i data-icon="users"></i>Improve Customer<br>Follow-up</li>
-        <li><i data-icon="clock"></i>Save Time<br>&amp; Resources</li>
-        <li><i data-icon="trend"></i>Support Business<br>Growth</li>
-      </ul>
-    </div>
-
-    <!-- ============ 2. BUSINESS CHALLENGES ============ -->
-    <section class="section" aria-labelledby="challenges-title">
+    <!-- ============ CHALLENGES ============ -->
+    <section class="section section--flush-top" aria-labelledby="challenges-title">
       <div class="container">
-        <header class="sec-head reveal">
-          <div class="sec-index"><b>01</b> Business Challenges</div>
-          <div>
-            <h2 id="challenges-title">Running a Business Shouldn’t Mean Doing Everything Manually.</h2>
-            <p>Many businesses spend too much time handling repetitive tasks instead of focusing on growth.</p>
-          </div>
+        <header class="section-head">
+          <h2 id="challenges-title">Less Manual Work. More Business Growth.</h2>
         </header>
         <div class="grid grid-4">
-          <article class="card card--hover reveal">
-            <span class="ico"><i data-icon="repeat"></i></span>
-            <h3>Repetitive Manual Tasks</h3>
-            <p>Answering the same questions and updating records by hand takes time away from running the business.</p>
+          <article class="tile">
+            <div class="tile-visual"><span class="orb"><i data-icon="repeat"></i></span></div>
+            <h3>Repetitive Tasks</h3>
+            <p>Hours lost to manual work.</p>
           </article>
-          <article class="card card--hover reveal">
-            <span class="ico"><i data-icon="message"></i></span>
-            <h3>Slow Customer Responses</h3>
-            <p>When enquiries pile up, customers wait longer for answers — and some move on.</p>
+          <article class="tile">
+            <div class="tile-visual"><span class="orb"><i data-icon="clock"></i></span></div>
+            <h3>Slow Follow-ups</h3>
+            <p>Enquiries go cold while you’re busy.</p>
           </article>
-          <article class="card card--hover reveal">
-            <span class="ico"><i data-icon="shuffle"></i></span>
-            <h3>Disorganised Business Workflows</h3>
-            <p>Information spread across chats, notes and spreadsheets makes daily work harder to manage.</p>
+          <article class="tile">
+            <div class="tile-visual"><span class="orb"><i data-icon="shuffle"></i></span></div>
+            <h3>Disorganised Workflows</h3>
+            <p>Chats, notes and tools all over the place.</p>
           </article>
-          <article class="card card--hover reveal">
-            <span class="ico"><i data-icon="bell"></i></span>
-            <h3>Time-Consuming Follow-ups</h3>
-            <p>Remembering who to contact, and when, is difficult without a clear follow-up structure.</p>
+          <article class="tile">
+            <div class="tile-visual"><span class="orb"><i data-icon="monitor"></i></span></div>
+            <h3>Weak Online Presence</h3>
+            <p>Hard for customers to find and trust you.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 3. OUR SOLUTIONS ============ -->
-    <section class="section section--beige" id="solutions" aria-labelledby="solutions-title">
+    <!-- ============ SOLUTIONS ============ -->
+    <section class="section section--soft" id="solutions" aria-labelledby="solutions-title">
       <div class="container">
-        <header class="sec-head reveal">
-          <div class="sec-index"><b>02</b> Our Solutions</div>
-          <div>
-            <h2 id="solutions-title">Practical AI Solutions for Growing Businesses.</h2>
-            <p>Explore how AI and digital solutions can help improve your daily business operations.</p>
-          </div>
+        <header class="section-head">
+          <h2 id="solutions-title">Our Solutions</h2>
         </header>
         <div class="grid grid-2">
-          <article class="service-card reveal">
-            <!-- Real system screenshot (shown whole) -->
-            <div class="media media--screen" style="aspect-ratio: 2387 / 1292">
-              <img src="assets/images/system/ai-workflow-canvas.jpg" alt="Jasmine’s AI workflow builder showing connected follow-up nodes" width="2387" height="1292" loading="lazy">
+          <article class="service-card">
+            <div class="service-visual">
+              <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Real AI assistant workspace</span></div>
+              <img src="assets/images/system/ai-assistant-workspace.jpg" alt="Jasmine’s AI assistant workspace: WhatsApp flows, system and user prompts, and sequence and workflow controls" width="2387" height="1300" loading="lazy">
             </div>
-            <div class="sc-body">
-              <span class="num">01</span>
+            </div>
+            <div class="service-body">
               <h3>AI Flow &amp; Sequence Design</h3>
-              <p>Design structured AI-powered conversations and automated follow-up workflows to help businesses manage customer enquiries and communication more efficiently.</p>
-              <a class="text-link" href="ai-solutions.html">Explore AI Solutions <i data-icon="arrow"></i></a>
+              <p>Smarter conversations. Better customer follow-ups.</p>
+              <a class="text-link" href="ai-solutions.html">Explore AI solutions <i data-icon="arrow"></i></a>
             </div>
           </article>
-          <article class="service-card reveal">
-            <div class="media media--warm" style="aspect-ratio: 2387 / 1292; --focus: 60% 55%">
-              <img src="assets/images/stock/website-design-laptop.jpg" alt="Laptop showing a professional website design on a bright desk with plants" width="1800" height="1200" loading="lazy">
+          <article class="service-card">
+            <div class="service-visual">
+              <span class="stage-label">Layout preview</span>
+              <div class="frame"><div class="mock" aria-hidden="true" style="aspect-ratio: 2387 / 1340"><div class="mock-nav"><b></b><span><i></i><i></i><i></i><i></i></span></div><div class="mock-hero"><div><div class="ln ln-head" style="width:90%"></div><div class="ln ln-head" style="width:60%"></div><div class="ln" style="width:100%"></div><div class="ln" style="width:75%"></div><div class="ln-btn"></div></div><div class="img"></div></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div>
             </div>
-            <div class="sc-body">
-              <span class="num">02</span>
+            <div class="service-body">
               <h3>Website Development</h3>
-              <p>Create professional business websites and landing pages to establish your online presence and help customers understand your services.</p>
-              <a class="text-link" href="website-development.html">Explore Website Solutions <i data-icon="arrow"></i></a>
+              <p>Professional websites for growing businesses.</p>
+              <a class="text-link" href="website-development.html">Explore website solutions <i data-icon="arrow"></i></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 4. HOW IT WORKS ============ -->
+    <!-- ============ HOW IT WORKS ============ -->
     <section class="section" id="how-it-works" aria-labelledby="how-title">
       <div class="container">
-        <header class="sec-head reveal">
-          <div class="sec-index"><b>03</b> How It Works</div>
-          <div>
-            <h2 id="how-title">A Simple Process. Practical Solutions.</h2>
-          </div>
+        <header class="section-head">
+          <h2 id="how-title">How It Works</h2>
         </header>
-        <ol class="steps reveal" style="--steps:4">
-          <li class="step"><span class="step-num">01</span><h3>Business Assessment</h3><p>Understand your business and current challenges.</p></li>
-          <li class="step"><span class="step-num">02</span><h3>Requirement Analysis</h3><p>Identify areas where AI or digital solutions may help.</p></li>
-          <li class="step"><span class="step-num">03</span><h3>Solution Planning</h3><p>Recommend a suitable approach based on your requirements.</p></li>
-          <li class="step"><span class="step-num">04</span><h3>Implementation</h3><p>Develop and implement the agreed solution.</p></li>
+        <ol class="steps">
+          <li class="step"><div class="step-top"><span class="step-ico"><i data-icon="search"></i></span><span class="step-num">01</span></div><h3>Understand</h3><p>We learn how your business runs.</p></li>
+          <li class="step"><div class="step-top"><span class="step-ico"><i data-icon="pen"></i></span><span class="step-num">02</span></div><h3>Design</h3><p>We plan the right AI or website solution.</p></li>
+          <li class="step"><div class="step-top"><span class="step-ico"><i data-icon="rocket"></i></span><span class="step-num">03</span></div><h3>Build</h3><p>We build it and help you get started.</p></li>
         </ol>
-        <div class="mt-8 reveal">
-          <a class="btn btn-primary" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
-        </div>
       </div>
     </section>
 
-    <!-- ============ 5. WHY CHOOSE US ============ -->
-    <section class="section section--paper" aria-labelledby="why-title">
-      <div class="container">
-        <header class="sec-head reveal">
-          <div class="sec-index"><b>04</b> Why Choose Us</div>
-          <div>
-            <h2 id="why-title">Solutions Designed Around Your Business.</h2>
-          </div>
-        </header>
-        <ul class="rule-grid reveal">
-          <li><span class="ico"><i data-icon="compass"></i></span><div><h3>Practical Business Approach</h3><p>We start from your day-to-day operations, not from the technology.</p></div></li>
-          <li><span class="ico"><i data-icon="sliders"></i></span><div><h3>Tailored Solutions</h3><p>Every recommendation is shaped around your business, customers and goals.</p></div></li>
-          <li><span class="ico"><i data-icon="flow"></i></span><div><h3>Better Workflow Efficiency</h3><p>Clear, structured workflows that help reduce repetitive work.</p></div></li>
-          <li><span class="ico"><i data-icon="handshake"></i></span><div><h3>Personalised Guidance</h3><p>Direct, one-to-one support as you explore what suits your business.</p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ 6. FOUNDER INTRODUCTION ============ -->
-    <section class="section" id="founder" aria-labelledby="founder-title">
+    <!-- ============ FOUNDER ============ -->
+    <section class="section section--flush-top" id="founder" aria-labelledby="founder-title">
       <div class="container founder">
-        <figure class="portrait reveal">
-          <div class="media media--portrait" style="--focus: 50% 20%">
-            <img src="assets/images/founder-portrait.jpg" alt="Portrait of Jasmine, founder of Jasmine AI Solutions" width="800" height="1000" loading="lazy">
-          </div>
+        <figure class="founder-photo">
+          <img src="assets/images/founder-portrait.jpg" alt="Jasmine, founder of Jasmine AI Solutions" width="800" height="1000" loading="lazy">
         </figure>
-        <div class="founder-copy reveal">
-          <p class="eyebrow">Founder Introduction</p>
+        <div class="founder-copy">
           <h2 id="founder-title">Meet Jasmine.</h2>
-          <p>I’m Jasmine, founder of Jasmine AI Solutions.</p>
-          <p>I’m passionate about exploring how AI and digital technology can help businesses work smarter, simplify operations and create better customer experiences.</p>
-          <p>My focus is on understanding real business challenges and developing practical solutions that support business growth.</p>
-          <p class="signature">Jasmine</p>
-          <small>Founder, Jasmine AI Solutions</small>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="about.html">More About Jasmine <i data-icon="arrow" class="icon-arrow"></i></a>
-          </div>
+          <p>I’m passionate about helping Malaysian SMEs work smarter through practical AI and digital solutions.</p>
+          <blockquote class="quote"><p>“Help businesses work smarter, not harder.”</p><cite>Jasmine, Founder</cite></blockquote>
+          <a class="btn btn-secondary" href="about.html">More About Jasmine</a>
         </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section section--sage" id="faq" aria-labelledby="faq-title">
+    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
       <div class="container faq-layout">
-        <div class="faq-aside reveal">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Frequently Asked Questions.</h2>
-          <p class="lead">Answers to common questions about our solutions and the Business Assessment.</p>
-          <a class="btn btn-secondary mt-6" href="assessment.html">Start Your Assessment</a>
+        <div>
+          <header class="section-head section-head--left">
+            <h2 id="faq-title">Questions?</h2>
+            <p>Quick answers before you start.</p>
+          </header>
+          <a class="btn btn-secondary" href="assessment.html">Start Your Assessment</a>
         </div>
-        <!-- Edit questions and answers below. Keep answers free of pricing, timelines or guarantees. -->
-        <div class="faq-list reveal">
+        <!-- Edit questions and answers here. Keep answers free of pricing, timelines or guarantees. -->
+        <div class="faq-list">
           <div class="faq-item is-open">
             <button class="faq-q" type="button">What is AI Flow Design?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>AI Flow Design is the planning of structured AI conversations. It maps out how an AI assistant responds to customer enquiries, provides relevant information, asks the right questions and hands over to a person when needed.</p></div></div>
+            <div class="faq-a"><div><p>Planning how an AI assistant answers customer enquiries, and when it hands over to you.</p></div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">What is Sequence Design?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>Sequence Design is the planning of structured follow-up messages, such as new-enquiry follow-ups, appointment reminders and re-engagement messages, so communication with potential and existing customers stays consistent.</p></div></div>
+            <div class="faq-a"><div><p>Planning follow-up messages so customers hear from you at the right time.</p></div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">How can AI help my business?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>AI can help handle repetitive questions, organise customer enquiries and keep follow-ups consistent, giving you more time to focus on your customers and growth. What suits your business depends on how you operate today, which is why we start with an assessment.</p></div></div>
+            <div class="faq-a"><div><p>It can answer repeat questions, organise enquiries and keep follow-ups consistent.</p></div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">Do I need technical knowledge?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>No. You know your business best, and we’ll guide you through the technical side in clear, simple terms.</p></div></div>
+            <div class="faq-a"><div><p>No. We explain everything in simple terms.</p></div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">How does the Business Assessment work?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>You answer seven short questions about your business, current platforms, challenges and goals. It takes approximately 3–5 minutes. We then review your answers and get in touch to explore suitable solutions together.</p></div></div>
+            <div class="faq-a"><div><p>Answer seven short questions (about 3–5 minutes). We review your answers and get in touch.</p></div></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" type="button">How can I enquire about services?<span class="plus" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>The best way to start is to complete the <a href="assessment.html">Business Assessment</a>. It gives us the context we need to have a useful conversation about your business.</p></div></div>
+            <button class="faq-q" type="button">How do I get started?<span class="plus" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Complete the <a href="assessment.html">Business Assessment</a>. It gives us what we need for a useful first conversation.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ Future: Testimonials (enable SITE_CONFIG.features.testimonials once real, approved testimonials exist) ============ -->
+    <!-- Testimonials: enable SITE_CONFIG.features.testimonials only once real, approved testimonials exist. -->
     <section class="section" data-feature="testimonials" hidden aria-label="Client testimonials">
-      <div class="container">
-        <header class="sec-head"><div class="sec-index"><b>05</b> Testimonials</div><div><h2>What Our Clients Say.</h2></div></header>
-        <div class="grid grid-3"><!-- Add real testimonial cards here --></div>
-      </div>
+      <div class="container"><header class="section-head"><h2>What Clients Say</h2></header><div class="grid grid-3"></div></div>
     </section>
 
-    <!-- ============ 7. FINAL CTA ============ -->
-    <section class="section" aria-labelledby="cta-title">
+    <!-- ============ CTA ============ -->
+    <section class="section section--cta" aria-labelledby="cta-title">
       <div class="container">
-        <div class="cta reveal">
-          <img class="leaf" src="assets/images/leaf-branch.svg" alt="" aria-hidden="true">
-          <div>
-            <p class="eyebrow">Get Started</p>
-            <h2 id="cta-title">Let’s Explore How AI Can Support Your Business.</h2>
-            <p>Tell us a little about your business. We’ll review your requirements and explore suitable solutions together.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-light" href="assessment.html">Get Your Business Assessment <i data-icon="arrow" class="icon-arrow"></i></a>
-            <small>Approximately 3–5 minutes</small>
-          </div>
+        <div class="cta-panel">
+          <h2 id="cta-title">Ready to Work Smarter?</h2>
+          <p>Tell us about your business. It takes about 3–5 minutes.</p>
+          <a class="btn btn-light" href="assessment.html">Get Your Business Assessment</a>
         </div>
       </div>
     </section>

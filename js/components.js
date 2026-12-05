@@ -53,6 +53,11 @@
     filter: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/>',
     expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
     whatsappflow: '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/>',
+    inbox: '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>',
+    funnel: '<path d="M3 5h18l-6.5 8v6l-5 2v-8z"/>',
+    devices: '<rect x="2" y="4" width="15" height="11" rx="2"/><rect x="15" y="9" width="7" height="12" rx="1.5"/><path d="M6 19h7"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    lightbulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
     briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
   };
 
@@ -79,9 +84,8 @@
       href: "index.html#solutions",
       page: "solutions",
       children: [
-        { label: "AI Flow & Sequence Design", desc: "Structured AI conversations and follow-ups", href: "ai-solutions.html", page: "ai", icon: "flow" },
-        { label: "Website Development", desc: "Business websites and landing pages", href: "website-development.html", page: "web", icon: "monitor" },
-        { label: "All Solutions", desc: "Overview of what we offer", href: "index.html#solutions", page: "", icon: "layers" },
+        { label: "AI Flow & Sequence Design", desc: "Smarter conversations and follow-ups", href: "ai-solutions.html", page: "ai", icon: "flow" },
+        { label: "Website Development", desc: "Professional business websites", href: "website-development.html", page: "web", icon: "monitor" },
       ],
     },
     { label: "How It Works", href: "index.html#how-it-works" },
@@ -93,8 +97,8 @@
   function logoHTML() {
     return (
       '<a class="logo" href="index.html" aria-label="Jasmine AI Solutions — Home">' +
-      '<img class="logo-mark" src="assets/images/logo-mark.svg" alt="" width="38" height="38">' +
-      '<span class="logo-text"><strong>JASMINE</strong><span>AI Solutions</span></span></a>'
+      '<img class="logo-mark" src="assets/images/logo-mark.svg" alt="" width="36" height="36">' +
+      '<span class="logo-text"><strong>Jasmine</strong> <span>AI Solutions</span></span></a>'
     );
   }
 
@@ -128,7 +132,7 @@
       logoHTML() +
       '<nav class="main-nav" id="main-nav" aria-label="Main navigation">' +
       '<ul class="nav-list">' + items + "</ul>" +
-      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + CTA.label + icon("arrow", "icon-arrow") + "</a>" +
+      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + CTA.label + "</a>" +
       "</nav>" +
       '<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
       '<span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>' +
@@ -141,12 +145,12 @@
       if (c.whatsappNumber) {
         return '<li>' + icon("whatsapp") + '<a href="https://wa.me/' + encodeURIComponent(c.whatsappNumber) + '" target="_blank" rel="noopener">' + (c.whatsappDisplay || "WhatsApp") + "</a></li>";
       }
-      return "<li>" + icon("whatsapp") + '<span class="placeholder-text">WhatsApp: details coming soon</span></li>';
+      return "<li>" + icon("whatsapp") + '<span class="placeholder-text">WhatsApp: coming soon</span></li>';
     }
     if (c.email) {
       return "<li>" + icon("mail") + '<a href="mailto:' + c.email + '">' + c.email + "</a></li>";
     }
-    return "<li>" + icon("mail") + '<span class="placeholder-text">Email: details coming soon</span></li>';
+    return "<li>" + icon("mail") + '<span class="placeholder-text">Email: coming soon</span></li>';
   }
 
   function renderFooter(el) {
@@ -157,16 +161,14 @@
       '<div class="container">' +
       '<div class="footer-top">' +
       '<div class="footer-brand">' + logoHTML() +
-      '<p class="tagline">' + (cfg.brand.tagline || "") + "</p>" +
       "<p>" + (cfg.brand.description || "") + "</p></div>" +
       '<div class="footer-col"><h4>Navigation</h4><ul>' + links + "</ul></div>" +
       '<div class="footer-col"><h4>Solutions</h4><ul>' +
       '<li><a href="ai-solutions.html">AI Flow &amp; Sequence Design</a></li>' +
       '<li><a href="website-development.html">Website Development</a></li>' +
-      '<li><a href="assessment.html">Business Assessment</a></li>' +
-      '<li><a href="about.html">About Jasmine</a></li></ul></div>' +
+      '<li><a href="assessment.html">Business Assessment</a></li></ul></div>' +
       '<div class="footer-col"><h4>Contact</h4><ul class="footer-contact">' + contactItem("whatsapp") + contactItem("email") + "</ul>" +
-      '<a class="btn btn-light btn-sm mt-6" href="' + CTA.href + '">' + CTA.label + "</a></div>" +
+      '<a class="btn btn-light btn-sm" href="' + CTA.href + '">' + CTA.label + "</a></div>" +
       "</div>" +
       '<div class="footer-bottom"><span>&copy; ' + year + " Jasmine AI Solutions. All rights reserved.</span><span>Based in Malaysia</span></div>" +
       "</div></footer>";

@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
     name: "Jasmine AI Solutions",
     tagline: "Work Smarter. Automate Your Business.",
     description:
-      "We help SMEs streamline operations, reduce repetitive tasks and improve customer experiences through practical AI solutions.",
+      "Practical AI and digital solutions for Malaysian SMEs.",
   },
 
   contact: {
