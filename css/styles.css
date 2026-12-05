@@ -179,6 +179,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--sage-deep); }
 
 /* Inner-page hero: text left, image right */
 .page-hero .hero-grid { grid-template-columns: 1fr 1fr; }
+.hero-grid--about { grid-template-columns: 0.9fr 1.1fr; }
 .page-hero h1 { font-size: clamp(2.4rem, 1.7rem + 2.8vw, 4rem); }
 
 /* Showcase hero: centred text, wide image below (AI page) */
@@ -449,7 +450,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   .dropdown::before { display: none; }
   .main-nav .btn { width: 100%; }
 
-  .hero-grid, .page-hero .hero-grid, .founder, .faq-layout, .assessment-layout, .feature-row { grid-template-columns: 1fr; }
+  .hero-grid, .page-hero .hero-grid, .hero-grid--about, .founder, .faq-layout, .assessment-layout, .feature-row { grid-template-columns: 1fr; }
   .feature-row--flip .feature-media { order: 0; }
   .hero-grid { gap: var(--space-8); }
   .portrait { max-width: 460px; }
