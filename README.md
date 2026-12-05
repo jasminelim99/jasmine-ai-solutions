@@ -9,6 +9,7 @@ A four-page static website built on the **Natural Minimalist** design system (Sa
 | `assessment.html` | Business Assessment form (7 questions) |
 | `ai-solutions.html` | AI Flow & Sequence Design |
 | `website-development.html` | Website Development |
+| `about.html` | About Founder (linked from the menu and every “More About Jasmine” button) |
 
 ## Structure
 ```
@@ -36,3 +37,16 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - FAQ: edit the `.faq-item` blocks in `index.html`.
 - Founder text and photos: the `#about-founder` section in `index.html`; the images are `assets/images/founder-*.jpg`.
 - Brand colours and fonts: `css/tokens.css`.
+
+## Photos (all replaceable)
+To swap a photo, overwrite the file with your own image under the same name, or change the `src` in the page. Each hero photo also has a `--focus` value in its HTML, which sets the part of the photo that stays in view.
+
+| File | Used on | Source |
+|---|---|---|
+| `assets/images/founder-hero.jpg`, `founder-portrait.jpg` | Founder sections, About page, Assessment | Jasmine’s own portrait |
+| `assets/images/stock/home-business-owner.jpg` | Homepage hero | Unsplash photo `1598257006458-087169a1f08d` |
+| `assets/images/stock/assessment-workspace.jpg` | Business Assessment | Unsplash photo `1501504905252-473c47e087f8` |
+| `assets/images/stock/ai-dashboard-laptop.jpg` | AI Flow & Sequence Design hero | Unsplash photo `1504868584819-f8e8b4b6d7e3` |
+| `assets/images/stock/website-design-laptop.jpg` | Website Development hero | Unsplash photo `1499951360447-b19be8fe80f5` |
+
+The stock photos are free under the Unsplash License, which needs no attribution. Their originals are at `https://images.unsplash.com/photo-<id>`.

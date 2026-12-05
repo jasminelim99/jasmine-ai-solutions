@@ -31,6 +31,66 @@
     updateCount();
   }
 
+  /* ---------- Q3 platforms: required, "None" exclusive, "Other" detail ---------- */
+  var platformsField = document.getElementById("platforms-field");
+  var platformBoxes = Array.prototype.slice.call(form.querySelectorAll('input[name="platforms"]'));
+  var noneBox = form.querySelector('input[name="platforms"][data-exclusive]');
+  var otherBox = form.querySelector('input[name="platforms"][data-other]');
+  var otherWrap = document.getElementById("other-detail");
+  var otherInput = form.elements.platformsOther;
+  var platformsTouched = false;
+
+  function showMsg(id, message) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.querySelector("span").textContent = message || "";
+    el.style.display = message ? "flex" : "none";
+  }
+
+  function syncOther() {
+    var on = otherBox && otherBox.checked;
+    otherWrap.hidden = !on;
+    otherInput.required = !!on;
+    if (!on) {
+      otherInput.value = "";
+      otherInput.removeAttribute("aria-invalid");
+      otherInput.classList.remove("is-invalid");
+      showMsg("platformsOther-error", "");
+    }
+  }
+
+  function validatePlatforms() {
+    var checked = platformBoxes.filter(function (b) { return b.checked; });
+    var msg = checked.length ? "" : "Please select at least one option, or choose “None of the above”.";
+    showMsg("platforms-error", msg);
+    var otherMsg = "";
+    if (otherBox.checked && !otherInput.value.trim()) otherMsg = "Please tell us which other platforms you use.";
+    showMsg("platformsOther-error", otherMsg);
+    otherInput.setAttribute("aria-invalid", String(!!otherMsg));
+    otherInput.classList.toggle("is-invalid", !!otherMsg);
+    platformsField.setAttribute("aria-invalid", String(!!msg));
+    platformsField.classList.toggle("has-error", !!msg);
+    return !msg && !otherMsg;
+  }
+
+  platformBoxes.forEach(function (box) {
+    box.addEventListener("change", function () {
+      if (box.checked) {
+        if (box === noneBox) {
+          platformBoxes.forEach(function (b) { if (b !== noneBox) b.checked = false; });
+        } else if (noneBox) {
+          noneBox.checked = false;
+        }
+      }
+      syncOther();
+      if (box === otherBox && box.checked) otherInput.focus();
+      platformsTouched = true;
+      validatePlatforms();
+    });
+  });
+  otherInput.addEventListener("input", function () { if (platformsTouched) validatePlatforms(); });
+  syncOther();
+
   /* ---------- Validators ---------- */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function normalisePhone(v) { return v.replace(/[\s\-().]/g, ""); }
@@ -128,6 +188,7 @@
       industry: form.elements.industry.value.trim(),
       location: form.elements.location.value.trim(),
       platforms: platforms,
+      platformsOther: otherBox.checked ? otherInput.value.trim() : "",
       challenges: form.elements.challenges.value.trim(),
       budget: form.elements.budget.value.trim(),
       contact: {
@@ -155,6 +216,13 @@
     var firstInvalid = null;
     Object.keys(rules).forEach(function (name) {
       if (!validateField(name) && !firstInvalid) firstInvalid = form.elements[name];
+      // Q3 sits between Q2 and Q4 — check it in question order
+      if (name === "location") {
+        platformsTouched = true;
+        if (!validatePlatforms() && !firstInvalid) {
+          firstInvalid = otherBox.checked && !otherInput.value.trim() ? otherInput : platformBoxes[0];
+        }
+      }
     });
 
     if (firstInvalid) {

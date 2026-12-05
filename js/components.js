@@ -83,7 +83,7 @@
       ],
     },
     { label: "How It Works", href: "index.html#how-it-works" },
-    { label: "About Founder", href: "index.html#about-founder" },
+    { label: "About Founder", href: "about.html", page: "about" },
     { label: "FAQ", href: "index.html#faq" },
   ];
   var CTA = { label: "Get Your Business Assessment", href: "assessment.html" };

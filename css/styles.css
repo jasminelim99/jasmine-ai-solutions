@@ -657,3 +657,55 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   .founder-strip .eyebrow { justify-content: center; }
   .founder-strip .btn { justify-self: center; }
 }
+
+/* ==========================================================================
+   Photo hero (shared by Home, AI Automation and Website pages)
+   Photo bleeds to the right edge and fades into Cream on the left.
+   Swap the <img> src to replace a photo; tune focus with --focus.
+   ========================================================================== */
+.hero--photo { min-height: clamp(560px, 74vh, 720px); display: flex; align-items: center; }
+.hero--photo::after { display: none; }
+.hero--photo .container { position: relative; z-index: 2; width: 100%; }
+.hero--photo .hero-copy { max-width: 560px; }
+.hero-media { position: absolute; top: 0; right: 0; bottom: 0; left: 40%; z-index: 0; margin: 0; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.hero-media::before { /* warm, soft grade so every photo sits in the Natural Minimalist palette */
+  content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(232, 223, 208, 0.16); mix-blend-mode: multiply; pointer-events: none;
+}
+.hero-media::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--cream) 0%, rgba(247, 243, 234, 0.92) 14%, rgba(247, 243, 234, 0.45) 30%, rgba(247, 243, 234, 0) 48%),
+              linear-gradient(0deg, rgba(247, 243, 234, 0.55) 0%, rgba(247, 243, 234, 0) 22%);
+}
+.hero--photo .hero-leaf { z-index: 1; }
+.photo-credit-note { display: none; }
+
+/* Rounded photo card (Assessment page) */
+.photo-card { position: relative; margin: var(--space-6) 0 0; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
+.photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.photo-card::after { content: ""; position: absolute; inset: 0; background: rgba(232, 223, 208, 0.14); mix-blend-mode: multiply; pointer-events: none; }
+.photo-card .float-card { left: 16px; right: auto; bottom: 16px; top: auto; display: flex; }
+.assessment-intro { position: static; }
+
+/* Q3 "Other" detail input */
+.other-detail { margin-top: var(--space-3); }
+.other-detail[hidden] { display: none; }
+.check--exclusive { grid-column: 1 / -1; }
+
+/* About page */
+.about-hero { overflow: hidden; }
+.about-hero .founder { align-items: center; }
+.about-hero .founder-copy p { font-size: 1.12rem; }
+.about-hero .founder-copy .goal { font-family: var(--font-serif); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); color: var(--deep-green); border-left: 2px solid var(--sage); padding-left: var(--space-5); margin: var(--space-6) 0; line-height: 1.4; opacity: 1; }
+.about-hero .founder-copy .goal em { color: var(--muted-grey); }
+
+@media (max-width: 1024px) {
+  .hero--photo { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: var(--space-8); }
+  .hero-media { position: relative; inset: auto; order: 2; margin: var(--space-7) var(--gutter) 0; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 16 / 10; }
+  .hero-media::after { background: none; }
+  .hero--photo .hero-copy { max-width: 640px; }
+}
+@media (max-width: 640px) {
+  .hero-media { aspect-ratio: 4 / 3; margin-top: var(--space-6); }
+}
+.founder-copy .eyebrow { font-size: var(--fs-eyebrow); opacity: 1; }
