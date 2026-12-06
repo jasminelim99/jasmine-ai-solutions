@@ -283,6 +283,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
   .wa-link span { display: none; }
   .wa-link { padding: 0; width: 46px; justify-content: center; }
   .nav-list { gap: var(--space-5); }
+}
+@media (max-width: 1279px) {
   .hero-head { grid-template-columns: 1fr; align-items: start; gap: var(--space-6); }
   .hero-side { max-width: 560px; }
 }
