@@ -33,7 +33,7 @@ window.JAS_LANG.zh = {
   "hero.title": "工作更聪明，<br>生意更成长。",
   "hero.lead": "实用的 AI 与数字化方案，让日常营运更简单。",
   "hero.aiSub": "有条理的客户跟进流程",
-  "hero.webSub": "企业网站与着陆页",
+  "hero.webSub": "企业网站与营销着陆页",
 
   /* Services (shared names) */
   "svc.ai": "AI 流程与<wbr>跟进序列设计",
@@ -41,7 +41,7 @@ window.JAS_LANG.zh = {
   "svc.web": "网站开发",
   "svc.web.desc": "为您的生意建立专业的线上形象。",
   "svc.bizSite": "企业网站",
-  "svc.landing": "着陆页设计",
+  "svc.landing": "营销着陆页设计",
 
   /* Challenges */
   "ch.title": "做生意，不应该这么复杂。",
@@ -201,7 +201,7 @@ window.JAS_LANG.zh = {
   "cta.text": "一起看看 AI 与数字化方案能如何帮助您的生意。",
 
   /* Footer */
-  "footer.tagline": "聪明工作，让生意自动化运作。",
+  "footer.tagline": "更聪明地工作，让生意持续成长。",
   "footer.quick": "快速链接",
   "footer.contact": "联系方式",
   "footer.assessment": "业务评估",

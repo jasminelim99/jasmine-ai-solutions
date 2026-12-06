@@ -74,6 +74,12 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .wa-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--line-strong); border-radius: 12px; font-weight: 600; font-size: .92rem; color: var(--text); background: var(--white); }
 .wa-link .icon { color: var(--whatsapp); width: 20px; height: 20px; }
 .wa-link:hover { color: var(--text); border-color: var(--whatsapp); }
+.lang-toggle { display: inline-flex; align-items: center; height: 46px; padding: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); }
+.lang-toggle button { min-width: 44px; height: 44px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--text-muted); font: 600 .85rem var(--font-body); cursor: pointer; transition: background var(--dur), color var(--dur); }
+.lang-toggle button:hover { color: var(--purple-deep); }
+.lang-toggle button[aria-pressed="true"] { background: var(--lavender-soft); color: var(--purple-deep); }
+.lang-toggle button:focus-visible { outline: 2px solid var(--purple); outline-offset: 1px; }
+.lang-sep { width: 1px; height: 16px; margin: 0 2px; background: var(--line-strong); }
 .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--white); cursor: pointer; align-items: center; justify-content: center; }
 .menu-toggle .bars { display: grid; gap: 4px; }
 .menu-toggle .bars span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: transform var(--dur), opacity var(--dur); }
@@ -286,10 +292,27 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .sticky-bar { display: none; }
 
 /* 15. Responsive --------------------------------------------------------- */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .wa-link span { display: none; }
   .wa-link { padding: 0; width: 46px; justify-content: center; }
   .nav-list { gap: var(--space-5); }
+}
+@media (max-width: 1180px) {
+  .site-header .logo-text span { display: none; }
+  .nav-list { gap: var(--space-4); }
+  .header-inner { gap: var(--space-4); }
+}
+@media (max-width: 1100px) {
+  .nav-list { gap: var(--space-3); }
+  .header-inner { gap: var(--space-3); }
+  .header-actions .btn-sm { padding: 0 16px; }
+}
+@media (max-width: 380px) {
+  .header-actions .wa-link { display: none; }
+}
+@media (max-width: 360px) {
+  /* Very small phones: let long button labels wrap instead of overflowing */
+  .btn { white-space: normal; text-align: center; padding: 10px 16px; line-height: 1.3; }
 }
 @media (max-width: 1279px) {
   .hero-head { grid-template-columns: 1fr; align-items: start; gap: var(--space-6); }

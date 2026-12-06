@@ -110,6 +110,19 @@
     );
   }
 
+  // Compact EN | 中 switch in the header; stays in sync with the footer selector
+  // because both use data-set-lang (see js/i18n.js).
+  function headerLangHTML() {
+    var lang = I18N.getLang ? I18N.getLang() : "en";
+    return (
+      '<div class="lang-toggle" role="group" aria-label="Language / 语言">' +
+      '<button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="' + (lang === "en") + '">EN</button>' +
+      '<span class="lang-sep" aria-hidden="true"></span>' +
+      '<button type="button" data-set-lang="zh" lang="zh-Hans" aria-label="中文" aria-pressed="' + (lang === "zh") + '">中</button>' +
+      "</div>"
+    );
+  }
+
   function renderHeader(el) {
     var items = NAV.map(function (n) { return '<li><a class="nav-link" href="' + n.href + '">' + tx(n.key) + "</a></li>"; }).join("");
     var wa = waNumber()
@@ -122,7 +135,7 @@
       '<ul class="nav-list">' + items + "</ul>" +
       '<a class="btn btn-primary" href="' + CTA.href + '">' + tx(CTA.key) + "</a>" +
       "</nav>" +
-      '<div class="header-actions">' + wa +
+      '<div class="header-actions">' + headerLangHTML() + wa +
       '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + tx(CTA.key) + "</a>" +
       '<button class="menu-toggle" type="button" aria-label="' + t("a11y.openMenu") + '" aria-expanded="false" aria-controls="main-nav">' +
       '<span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>' +

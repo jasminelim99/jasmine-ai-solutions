@@ -67,7 +67,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 `.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
 
 ## Languages (English / 中文)
-The footer has a "Language / 语言" switch. It changes all text on the page straight away, without reloading. The choice is saved in the visitor's browser (localStorage `jas-lang`), and English is the default.
+There are two language switches, "EN | 中" in the header and "Language / 语言" in the footer, and they stay in sync. It changes all text on the page straight away, without reloading. The choice is saved in the visitor's browser (localStorage `jas-lang`), and English is the default.
 - **Translations:** `js/i18n/en.js` (English source) and `js/i18n/zh.js` (Simplified Chinese). Both files use the same keys.
 - **Page text:** elements carry `data-i18n="key"`. Attributes use `data-i18n-attr="placeholder:key"`.
 - **Switching logic:** `js/i18n.js`. Other scripts call `JasI18n.t(key)` and listen for the `jas:langchange` event.
