@@ -77,14 +77,22 @@
   window.jasIcon = icon;
 
   /* ---------------- Navigation model (single landing page) ---------------- */
+  var I18N = window.JasI18n || { t: function (k) { return k; }, apply: function () {} };
+  var t = I18N.t;
+  // Translatable text: <span data-i18n="key">current text</span>
+  function tx(key, tag, vars) {
+    var v = vars ? " data-i18n-vars='" + JSON.stringify(vars) + "'" : "";
+    return "<" + (tag || "span") + ' data-i18n="' + key + '"' + v + ">" + t(key, vars) + "</" + (tag || "span") + ">";
+  }
+
   var NAV = [
-    { label: "Home", href: "#top" },
-    { label: "Our Solutions", href: "#solutions" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "About", href: "#about" },
-    { label: "FAQ", href: "#faq" },
+    { key: "nav.home", href: "#top" },
+    { key: "nav.solutions", href: "#solutions" },
+    { key: "nav.how", href: "#how-it-works" },
+    { key: "nav.about", href: "#about" },
+    { key: "nav.faq", href: "#faq" },
   ];
-  var CTA = { label: "Get Your Business Assessment", href: "#assessment" };
+  var CTA = { key: "cta.assessment", href: "#assessment" };
 
   function waNumber() { return ((cfg.contact || {}).whatsappNumber || "").replace(/\D/g, ""); }
   function waHref(text) {
@@ -93,57 +101,65 @@
     return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
   }
   window.jasWaHref = waHref;
-  var WA_HELLO = "Hi Jasmine, I'd like to know more about Jasmine AI Solutions.";
 
   function logoHTML() {
     return (
-      '<a class="logo" href="#top" aria-label="Jasmine AI Solutions, back to top">' +
+      '<a class="logo" href="#top" aria-label="' + t("a11y.logo") + '" data-i18n-attr="aria-label:a11y.logo">' +
       '<img class="logo-mark" src="assets/images/logo-mark.svg" alt="" width="36" height="36">' +
       '<span class="logo-text"><strong>Jasmine</strong> <span>AI Solutions</span></span></a>'
     );
   }
 
   function renderHeader(el) {
-    var items = NAV.map(function (n) { return '<li><a class="nav-link" href="' + n.href + '">' + n.label + "</a></li>"; }).join("");
+    var items = NAV.map(function (n) { return '<li><a class="nav-link" href="' + n.href + '">' + tx(n.key) + "</a></li>"; }).join("");
     var wa = waNumber()
-      ? '<a class="wa-link" href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + ((cfg.contact || {}).whatsappDisplay || "") + '">' + icon("whatsapp") + "<span>WhatsApp</span></a>"
+      ? '<a class="wa-link" href="' + waHref(t("wa.hello")) + '" data-wa-hello target="_blank" rel="noopener" aria-label="WhatsApp ' + ((cfg.contact || {}).whatsappDisplay || "") + '">' + icon("whatsapp") + "<span>WhatsApp</span></a>"
       : "";
     el.outerHTML =
       '<header class="site-header">' +
       '<div class="container header-inner">' + logoHTML() +
-      '<nav class="main-nav" id="main-nav" aria-label="Main navigation">' +
+      '<nav class="main-nav" id="main-nav" aria-label="' + t("a11y.mainNav") + '" data-i18n-attr="aria-label:a11y.mainNav">' +
       '<ul class="nav-list">' + items + "</ul>" +
-      '<a class="btn btn-primary" href="' + CTA.href + '">' + CTA.label + "</a>" +
+      '<a class="btn btn-primary" href="' + CTA.href + '">' + tx(CTA.key) + "</a>" +
       "</nav>" +
       '<div class="header-actions">' + wa +
-      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + CTA.label + "</a>" +
-      '<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
+      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + tx(CTA.key) + "</a>" +
+      '<button class="menu-toggle" type="button" aria-label="' + t("a11y.openMenu") + '" aria-expanded="false" aria-controls="main-nav">' +
       '<span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>' +
       "</div></div></header>";
   }
 
   function renderFooter(el) {
     var c = cfg.contact || {};
-    var year = new Date().getFullYear();
-    var quick = [["Home", "#top"], ["Our Solutions", "#solutions"], ["About", "#about"], ["Business Assessment", "#assessment"]]
-      .map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("");
+    var year = String(new Date().getFullYear());
+    var quick = [["nav.home", "#top"], ["nav.solutions", "#solutions"], ["nav.about", "#about"], ["footer.assessment", "#assessment"]]
+      .map(function (l) { return '<li><a href="' + l[1] + '">' + tx(l[0]) + "</a></li>"; }).join("");
     var contact = waNumber()
-      ? '<li><a href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener">' + icon("whatsapp") + "WhatsApp: " + (c.whatsappDisplay || waNumber()) + "</a></li>"
+      ? '<li><a href="' + waHref(t("wa.hello")) + '" data-wa-hello target="_blank" rel="noopener">' + icon("whatsapp") + tx("footer.wa", "span", { number: c.whatsappDisplay || waNumber() }) + "</a></li>"
       : "";
     if (c.email) contact += '<li><a href="mailto:' + c.email + '">' + icon("mail") + c.email + "</a></li>";
+    var lang = I18N.getLang ? I18N.getLang() : "en";
+    var langSwitch =
+      '<div class="footer-lang" role="group" aria-labelledby="footer-lang-label">' +
+      '<span class="footer-lang-label" id="footer-lang-label">' + tx("footer.language") + "</span>" +
+      '<div class="lang-switch">' +
+      '<button class="lang-btn" type="button" data-set-lang="en" lang="en" aria-pressed="' + (lang === "en") + '">English</button>' +
+      '<button class="lang-btn" type="button" data-set-lang="zh" lang="zh-Hans" aria-pressed="' + (lang === "zh") + '">中文</button>' +
+      "</div></div>";
     el.outerHTML =
       '<footer class="site-footer"><div class="container">' +
       '<div class="footer-top">' +
-      '<div class="footer-brand">' + logoHTML() + "<p>" + (cfg.brand.tagline || "") + "</p></div>" +
-      '<div class="footer-col"><h4>Quick Links</h4><ul>' + quick + "</ul></div>" +
-      '<div class="footer-col"><h4>Contact</h4><ul>' + contact + "</ul></div>" +
+      '<div class="footer-brand">' + logoHTML() + tx("footer.tagline", "p") + "</div>" +
+      '<div class="footer-col">' + tx("footer.quick", "h4") + "<ul>" + quick + "</ul></div>" +
+      '<div class="footer-col">' + tx("footer.contact", "h4") + "<ul>" + contact + "</ul></div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>&copy; ' + year + " Jasmine AI Solutions. All rights reserved.</span><span>Malaysia</span></div>" +
+      langSwitch +
+      '<div class="footer-bottom">' + tx("footer.rights", "span", { year: year }) + tx("footer.country") + "</div>" +
       "</div></footer>" +
       // Sticky conversion bar (mobile only; shown by main.js)
-      '<div class="sticky-bar" aria-label="Quick actions">' +
-      '<a class="btn btn-primary" href="' + CTA.href + '">' + CTA.label + "</a>" +
-      (waNumber() ? '<a class="btn btn-whatsapp" href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + icon("whatsapp") + "</a>" : "") +
+      '<div class="sticky-bar" aria-label="' + t("a11y.quickActions") + '" data-i18n-attr="aria-label:a11y.quickActions">' +
+      '<a class="btn btn-primary" href="' + CTA.href + '">' + tx(CTA.key) + "</a>" +
+      (waNumber() ? '<a class="btn btn-whatsapp" href="' + waHref(t("wa.hello")) + '" data-wa-hello target="_blank" rel="noopener" aria-label="' + t("wa.chat") + '" data-i18n-attr="aria-label:wa.chat">' + icon("whatsapp") + "</a>" : "") +
       "</div>";
   }
 
@@ -159,4 +175,7 @@
   document.querySelectorAll("[data-icon]").forEach(function (node) {
     node.outerHTML = icon(node.getAttribute("data-icon"), node.getAttribute("class") || "");
   });
+
+  // Show the visitor's saved language (English by default) across the page.
+  I18N.apply();
 })();

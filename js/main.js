@@ -14,11 +14,18 @@
   var mobileQuery = window.matchMedia("(max-width: 1024px)");
 
   /* ---------- Mobile menu ---------- */
+  function menuLabel(open) {
+    var key = open ? "a11y.closeMenu" : "a11y.openMenu";
+    return window.JasI18n ? window.JasI18n.t(key) : (open ? "Close menu" : "Open menu");
+  }
+  document.addEventListener("jas:langchange", function () {
+    if (toggle) toggle.setAttribute("aria-label", menuLabel(body.classList.contains("menu-open")));
+  });
   function setMenu(open) {
     body.classList.toggle("menu-open", open);
     if (toggle) {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", menuLabel(open));
     }
   }
   if (toggle) {

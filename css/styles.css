@@ -273,6 +273,13 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .footer-col a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--footer-text); }
 .footer-col a:hover { color: #fff; }
 .footer-col .icon { width: 18px; height: 18px; color: var(--lavender); }
+.footer-lang { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-6) 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.footer-lang-label { font-size: .95rem; font-weight: 600; color: #fff; }
+.lang-switch { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); }
+.lang-btn { min-height: 44px; min-width: 96px; padding: 0 18px; border: 1px solid rgba(199, 181, 255, .45); border-radius: 12px; background: rgba(255, 255, 255, .06); color: var(--footer-text); font: 600 .95rem var(--font-body); cursor: pointer; transition: background var(--dur), color var(--dur), border-color var(--dur); }
+.lang-btn:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.lang-btn[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--purple-deep); }
+.lang-btn:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-6); font-size: var(--fs-small); }
 
 /* 14. Sticky mobile bar -------------------------------------------------- */
@@ -346,3 +353,13 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 /* Utilities */
 .section--flush-top { padding-top: 0; }
 .mt-6 { margin-top: var(--space-6); }
+
+/* Chinese: Latin letter-spacing and tight line-height don't suit Chinese characters */
+html[lang^="zh"] h1, html[lang^="zh"] h2, html[lang^="zh"] h3, html[lang^="zh"] h4 { letter-spacing: 0; }
+html[lang^="zh"] h1 { line-height: 1.18; }
+html[lang^="zh"] h2 { line-height: 1.25; }
+html[lang^="zh"] body { line-height: 1.75; }
+/* Chinese line breaks: keep short headings and labels together, breaking at punctuation
+   or spaces (anywhere only if a phrase would not fit); avoid one-character last lines */
+html[lang^="zh"] :is(h1, h2, h3, h4, .link-card strong, .btn, .tag, .nav-link, .faq-q) { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang^="zh"] :is(p, li, small, .field-label, .field-hint) { text-wrap: pretty; }

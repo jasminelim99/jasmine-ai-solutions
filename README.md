@@ -32,6 +32,8 @@ js/components.js      Header, footer, mobile sticky bar, icon set
 js/main.js            Mobile menu, FAQ accordion, reveal animations, sticky bar, nav highlight
 js/form-submit.js     Form delivery: WhatsApp hand-off, optional CRM/webhook
 js/assessment-form.js Validation and on-page messages
+js/i18n.js            Language switching (English / 中文)
+js/i18n/en.js, zh.js  Translations
 assets/images/        Founder crops, logo, system/ (AI canvas), samples/ (website sample)
 ```
 
@@ -63,6 +65,14 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Design skills for Claude Code
 `.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
+
+## Languages (English / 中文)
+The footer has a "Language / 语言" switch. It changes all text on the page straight away, without reloading. The choice is saved in the visitor's browser (localStorage `jas-lang`), and English is the default.
+- **Translations:** `js/i18n/en.js` (English source) and `js/i18n/zh.js` (Simplified Chinese). Both files use the same keys.
+- **Page text:** elements carry `data-i18n="key"`. Attributes use `data-i18n-attr="placeholder:key"`.
+- **Switching logic:** `js/i18n.js`. Other scripts call `JasI18n.t(key)` and listen for the `jas:langchange` event.
+- **To edit wording:** change the value in both files. To add new text, add the same key to both files and mark the element with `data-i18n`.
+- **Assessment form:** error messages, notices and the WhatsApp message follow the visitor's language. Q3 values stay in English in the data, so a future CRM gets consistent values.
 
 ## Deploying (Vercel)
 Live site: https://jasmine-ai-solutions.vercel.app. Production tracks the `claude/jasmine-ai-website-design-h1ulpb` branch, so every push to it redeploys the site.

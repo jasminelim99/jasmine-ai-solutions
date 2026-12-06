@@ -16,30 +16,38 @@ window.JasForms = (function () {
   "use strict";
 
   function cfg() { return window.SITE_CONFIG || {}; }
+  var I18N = window.JasI18n;
+  function t(key, vars) { return I18N ? I18N.t(key, vars) : key; }
 
   /* ---------- WhatsApp message ---------- */
   function formatDate(iso) {
     if (!iso) return "";
     var d = new Date(iso + "T00:00:00");
     if (isNaN(d)) return iso;
-    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+    return d.toLocaleDateString(I18N ? I18N.dateLocale() : "en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
   }
 
+  // The message is written in the visitor's current language. Platform values stay
+  // in English in the data (for a CRM) and are translated only for the message.
   function buildMessage(data) {
     var c = data.contact || {};
+    var zh = I18N && I18N.getLang() === "zh";
+    var sep = zh ? "：" : ": ";
+    function q(key, value) { return "*" + t(key) + (zh ? "：" : ":") + "* " + value; }
+    var platforms = (data.platforms || []).map(function (p) { return t("platform." + p); });
     return [
-      "*Business Assessment – Jasmine AI Solutions*",
+      t("msg.title"),
       "",
-      "*1. Industry:* " + data.industry,
-      "*2. Location:* " + data.location,
-      "*3. Platforms used:* " + (data.platforms || []).join(", "),
-      "*4. Biggest challenges:* " + data.challenges,
-      "*5. Estimated budget:* " + data.budget,
-      "*6. Contact details:*",
-      "Name: " + c.fullName,
-      "WhatsApp: " + c.whatsapp,
-      "Email: " + c.email,
-      "*7. Preferred consultation date:* " + formatDate(data.preferredConsultationDate),
+      q("msg.q1", data.industry),
+      q("msg.q2", data.location),
+      q("msg.q3", platforms.join(zh ? "、" : ", ")),
+      q("msg.q4", data.challenges),
+      q("msg.q5", data.budget),
+      "*" + t("msg.q6") + (zh ? "：" : ":") + "*",
+      t("msg.name") + sep + c.fullName,
+      t("msg.wa") + sep + c.whatsapp,
+      t("msg.email") + sep + c.email,
+      q("msg.q7", formatDate(data.preferredConsultationDate)),
     ].join("\n");
   }
 
@@ -55,10 +63,10 @@ window.JasForms = (function () {
     var headers = Object.assign({ "Content-Type": "application/json", Accept: "application/json" }, opts.headers || {});
     return fetch(opts.endpoint, { method: "POST", headers: headers, body: JSON.stringify(envelope) })
       .then(function (res) {
-        return res.ok ? { status: "sent" } : { status: "error", message: "The server responded with status " + res.status + "." };
+        return res.ok ? { status: "sent" } : { status: "error", messageKey: "alert.serverStatus", vars: { status: res.status } };
       })
       .catch(function () {
-        return { status: "error", message: "We couldn't reach the server. Please check your connection and try again." };
+        return { status: "error", messageKey: "alert.network" };
       });
   }
 
@@ -84,7 +92,7 @@ window.JasForms = (function () {
   function submit(formName, payload) {
     var opts = cfg().form || { provider: "none" };
     var provider = providers[opts.provider] || providers.none;
-    var envelope = { form: formName, submittedAt: new Date().toISOString(), page: window.location.pathname, data: payload };
+    var envelope = { form: formName, submittedAt: new Date().toISOString(), page: window.location.pathname, language: I18N ? I18N.getLang() : "en", data: payload };
     return provider(envelope, opts);
   }
 

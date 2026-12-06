@@ -12,6 +12,7 @@
   var successBox = document.getElementById("form-success");
   var submitBtn = form.querySelector('button[type="submit"]');
   var submitLabel = submitBtn ? submitBtn.innerHTML : "";
+  var t = window.JasI18n ? window.JasI18n.t : function (k) { return k; };
 
   /* ---------- Date: no past dates ---------- */
   var dateInput = form.elements.preferredDate;
@@ -36,16 +37,18 @@
   var platformBoxes = Array.prototype.slice.call(form.querySelectorAll('input[name="platforms"]'));
   var platformsTouched = false;
 
-  function showMsg(id, message) {
+  // Error messages are stored as translation keys so they can follow a language switch.
+  function showMsg(id, key) {
     var el = document.getElementById(id);
     if (!el) return;
-    el.querySelector("span").textContent = message || "";
-    el.style.display = message ? "flex" : "none";
+    el.setAttribute("data-msg-key", key || "");
+    el.querySelector("span").textContent = key ? t(key) : "";
+    el.style.display = key ? "flex" : "none";
   }
 
   function validatePlatforms() {
     var anyChecked = platformBoxes.some(function (b) { return b.checked; });
-    var msg = anyChecked ? "" : "Please select at least one platform you currently use.";
+    var msg = anyChecked ? "" : "err.platforms";
     showMsg("platforms-error", msg);
     platformsField.setAttribute("aria-invalid", String(!!msg));
     platformsField.classList.toggle("has-error", !!msg);
@@ -72,34 +75,33 @@
 
   var rules = {
     industry: function (v) {
-      if (!v.trim()) return "Please tell us which industry your business is in.";
-      if (v.trim().length < 2) return "Please enter a little more detail.";
+      if (!v.trim()) return "err.industry";
+      if (v.trim().length < 2) return "err.industryShort";
     },
     location: function (v) {
-      if (!v.trim()) return "Please tell us where your business is based.";
+      if (!v.trim()) return "err.location";
     },
     challenges: function (v) {
-      if (!v.trim()) return "Please share the main challenges you're facing.";
-      if (v.trim().length < 10) return "A few more words will help us understand your situation.";
+      if (!v.trim()) return "err.challenges";
+      if (v.trim().length < 10) return "err.challengesShort";
     },
     budget: function (v) {
-      if (!v.trim()) return "Please share an estimated budget (a rough range is fine).";
+      if (!v.trim()) return "err.budget";
     },
     fullName: function (v) {
-      if (!v.trim()) return "Please enter your full name.";
-      if (v.trim().length < 2) return "Please enter your full name.";
+      if (v.trim().length < 2) return "err.name";
     },
     whatsapp: function (v) {
-      if (!v.trim()) return "Please enter your WhatsApp number.";
-      if (!isValidPhone(v)) return "Please enter a valid number, e.g. 012-345 6789 or +60 12-345 6789.";
+      if (!v.trim()) return "err.wa";
+      if (!isValidPhone(v)) return "err.waInvalid";
     },
     email: function (v) {
-      if (!v.trim()) return "Please enter your email address.";
-      if (!EMAIL_RE.test(v.trim())) return "Please enter a valid email address, e.g. name@company.com.";
+      if (!v.trim()) return "err.email";
+      if (!EMAIL_RE.test(v.trim())) return "err.emailInvalid";
     },
     preferredDate: function (v) {
-      if (!v) return "Please choose a preferred date.";
-      if (v < todayISO()) return "Please choose today or a future date.";
+      if (!v) return "err.date";
+      if (v < todayISO()) return "err.datePast";
     },
   };
 
@@ -113,7 +115,10 @@
     var invalid = !!message;
     input.setAttribute("aria-invalid", String(invalid));
     input.classList.toggle("is-invalid", invalid);
-    if (errEl) errEl.querySelector("span").textContent = message || "";
+    if (errEl) {
+      errEl.setAttribute("data-msg-key", message || "");
+      errEl.querySelector("span").textContent = message ? t(message) : "";
+    }
     if (wrap) {
       // A wrapper can contain several inputs (contact details) — keep error if any is invalid
       var anyInvalid = wrap.querySelector('[aria-invalid="true"]');
@@ -140,15 +145,21 @@
     });
   });
 
-  function showAlert(type, title, text, extraHTML) {
+  // The alert is rebuilt from a render function, so it can be redrawn in the new language.
+  var renderAlert = null;
+  function drawAlert(type, title, text, extraHTML) {
     alertBox.className = "form-alert form-alert--" + type + " is-visible";
     alertBox.innerHTML =
       window.jasIcon(type === "error" ? "alert" : "whatsapp") +
       "<div><strong>" + title + "</strong><p>" + text + "</p>" + (extraHTML || "") + "</div>";
     alertBox.setAttribute("role", type === "error" ? "alert" : "status");
+  }
+  function showAlert(render) {
+    renderAlert = render;
+    render();
     alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
   }
-  function hideAlert() { alertBox.className = "form-alert"; alertBox.innerHTML = ""; }
+  function hideAlert() { renderAlert = null; alertBox.className = "form-alert"; alertBox.innerHTML = ""; }
 
   function collect() {
     var platforms = Array.prototype.map.call(form.querySelectorAll('input[name="platforms"]:checked'), function (c) { return c.value; });
@@ -170,7 +181,8 @@
   function setLoading(loading) {
     if (!submitBtn) return;
     submitBtn.disabled = loading;
-    submitBtn.innerHTML = loading ? "Opening WhatsApp…" : submitLabel;
+    submitBtn.innerHTML = loading ? t("form.loading") : submitLabel;
+    if (!loading && window.JasI18n) window.JasI18n.apply(submitBtn);
   }
 
   form.addEventListener("submit", function (e) {
@@ -193,7 +205,7 @@
     });
 
     if (firstInvalid) {
-      showAlert("error", "Please check the highlighted fields.", "A few required answers are missing or need a small correction.");
+      showAlert(function () { drawAlert("error", t("alert.checkTitle"), t("alert.checkText")); });
       setTimeout(function () { firstInvalid.focus({ preventScroll: true }); firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
       return;
     }
@@ -203,20 +215,20 @@
       setLoading(false);
       if (result.status === "handoff") {
         // WhatsApp has the answers, but nothing is sent until the visitor presses Send.
-        showAlert(
-          "notice",
-          result.opened ? "Almost done. Press Send in WhatsApp." : "Open WhatsApp to send your answers.",
-          (result.opened
-            ? "WhatsApp has opened with your answers filled in. They are not sent until you press Send there."
-            : "Your browser didn't open WhatsApp automatically. Use the button below; your answers are not sent until you press Send in WhatsApp."),
-          '<div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="' + result.url + '" target="_blank" rel="noopener">' +
-            window.jasIcon("whatsapp") + "Open WhatsApp</a>" +
-            '<button class="btn btn-secondary btn-sm" type="button" data-copy>Copy answers</button></div>'
-        );
-        var copyBtn = alertBox.querySelector("[data-copy]");
-        if (copyBtn) copyBtn.addEventListener("click", function () {
-          var done = function () { copyBtn.textContent = "Copied"; };
-          if (navigator.clipboard) navigator.clipboard.writeText(result.message).then(done, function () {});
+        showAlert(function () {
+          drawAlert(
+            "notice",
+            t(result.opened ? "alert.openedTitle" : "alert.blockedTitle"),
+            t(result.opened ? "alert.openedText" : "alert.blockedText"),
+            '<div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="' + result.url + '" target="_blank" rel="noopener">' +
+              window.jasIcon("whatsapp") + t("alert.openWa") + "</a>" +
+              '<button class="btn btn-secondary btn-sm" type="button" data-copy>' + t("alert.copy") + "</button></div>"
+          );
+          var copyBtn = alertBox.querySelector("[data-copy]");
+          if (copyBtn) copyBtn.addEventListener("click", function () {
+            var done = function () { copyBtn.textContent = t("alert.copied"); };
+            if (navigator.clipboard) navigator.clipboard.writeText(result.message).then(done, function () {});
+          });
         });
       } else if (result.status === "sent") {
         form.hidden = true;
@@ -224,10 +236,19 @@
         successBox.setAttribute("tabindex", "-1");
         successBox.focus();
       } else if (result.status === "not_configured") {
-        showAlert("error", "This form isn't connected yet. Your answers have not been sent.", "Please contact us on WhatsApp instead. Your answers are still on this page.");
+        showAlert(function () { drawAlert("error", t("alert.notConfiguredTitle"), t("alert.notConfiguredText")); });
       } else {
-        showAlert("error", "Something went wrong. Your answers were not sent.", (result.message || "") + " Your answers are still on this page, so you can try again.");
+        showAlert(function () { drawAlert("error", t("alert.errorTitle"), (result.messageKey ? t(result.messageKey, result.vars) + " " : "") + t("alert.errorText")); });
       }
     });
+  });
+
+  /* ---------- Language switch: redraw visible messages ---------- */
+  document.addEventListener("jas:langchange", function () {
+    form.querySelectorAll("[data-msg-key]").forEach(function (el) {
+      var key = el.getAttribute("data-msg-key");
+      if (key) el.querySelector("span").textContent = t(key);
+    });
+    if (renderAlert) renderAlert();
   });
 })();
