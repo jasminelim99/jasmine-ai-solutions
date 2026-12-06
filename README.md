@@ -34,7 +34,10 @@ js/form-submit.js     Form delivery: WhatsApp hand-off, optional CRM/webhook
 js/assessment-form.js Validation and on-page messages
 js/i18n.js            Language switching (English / 中文)
 js/i18n/en.js, zh.js  Translations
-assets/images/        Founder crops, logo, system/ (AI canvas), samples/ (website sample)
+assets/images/        Founder crops, mascot, system/ (AI canvas), samples/ (website sample)
+assets/images/icons/  Favicons, Apple Touch Icon, home-screen icons, nav mascot
+favicon.ico           Default favicon (browsers request /favicon.ico)
+site.webmanifest      Add to Home Screen name, colours and icons
 ```
 
 ## How the assessment works
@@ -53,6 +56,15 @@ All delivery code is in `js/form-submit.js` and is configured by `SITE_CONFIG.fo
 - **AI canvas:** `assets/images/system/ai-flow-canvas.jpg` (about 2:1). It only shows the "Beauty Centre" demo flow.
 - **Website sample:** `assets/images/samples/website-desktop.jpg` (1440×900) and `website-mobile.jpg` (780×1688). These are screenshots of this site and are labelled "Sample design / Not a client project". When a real client project is available (with permission), swap the files and update the caption in the `#website` section.
 - **Founder:** `assets/images/founder-*.jpg`, which are crops of the original photo.
+
+## App icon (mascot)
+The purple robot mascot is the site icon. The original is `assets/images/jasmine-ai-mascot.jpg` (1024×1024).
+- **Browser tab:** `favicon.ico` (16/32/48) plus `icons/favicon-16.png` and `favicon-32.png`.
+- **iPhone / iPad:** `icons/apple-touch-icon.png` (180×180, white background; iOS rounds the corners).
+- **Android / Add to Home Screen:** `site.webmanifest` with `icons/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (extra padding so Android can crop it to a circle).
+- **Navigation logo:** `icons/mascot-mark.png`, shown at 36px beside the brand name in the header and footer.
+
+To change the icon, replace these files with new ones of the same sizes and names. Browsers cache icons, so a new one can take a while to appear.
 
 ## Preview locally
 ```

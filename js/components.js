@@ -105,7 +105,7 @@
   function logoHTML() {
     return (
       '<a class="logo" href="#top" aria-label="' + t("a11y.logo") + '" data-i18n-attr="aria-label:a11y.logo">' +
-      '<img class="logo-mark" src="assets/images/logo-mark.svg" alt="" width="36" height="36">' +
+      '<img class="logo-mark" src="/assets/images/icons/mascot-mark.png" alt="" width="36" height="36" decoding="async">' +
       '<span class="logo-text"><strong>Jasmine</strong> <span>AI Solutions</span></span></a>'
     );
   }

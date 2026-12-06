@@ -61,7 +61,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .header-inner { height: 100%; display: flex; align-items: center; gap: var(--space-5); }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); margin-right: auto; }
 .logo:hover { color: var(--text); }
-.logo-mark { width: 36px; height: 36px; }
+.logo-mark { width: 36px; height: 36px; flex: none; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); object-fit: cover; }
 .logo-text { font-family: var(--font-head); font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
 .logo-text strong { font-weight: 800; }
 .logo-text span { font-weight: 500; color: var(--text-muted); }
@@ -274,6 +274,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--space-8); padding-bottom: var(--space-9); border-bottom: 1px solid rgba(255, 255, 255, .12); }
 .site-footer .logo, .site-footer .logo:hover { color: #fff; }
 .site-footer .logo-text span { color: var(--footer-text); }
+.site-footer .logo-mark { box-shadow: none; }
 .footer-brand p { margin: var(--space-5) 0 0; font-family: var(--font-head); font-weight: 600; color: #fff; }
 .footer-col h4 { font-family: var(--font-body); font-size: .95rem; font-weight: 600; letter-spacing: 0; color: #fff; margin-bottom: var(--space-3); }
 .footer-col a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--footer-text); }
