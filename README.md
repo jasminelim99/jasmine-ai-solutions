@@ -65,6 +65,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 `.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
 
 ## Deploying (Vercel)
+Live site: https://jasmine-ai-solutions.vercel.app. Production tracks the `claude/jasmine-ai-website-design-h1ulpb` branch, so every push to it redeploys the site.
+
 This is a static site, so there is no build command and no environment variables. Settings live in `js/config.js`.
 - `vercel.json` sets security headers and caching for `assets/`.
 - `.vercelignore` keeps `.claude/` and `README.md` off the live site.
