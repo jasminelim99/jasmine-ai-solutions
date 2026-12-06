@@ -60,3 +60,6 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Not included on purpose
 - No testimonials, statistics or client results.
 - No social media links. Add them to the footer in `js/components.js` once you have real URLs.
+
+## Design skills for Claude Code
+`.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
