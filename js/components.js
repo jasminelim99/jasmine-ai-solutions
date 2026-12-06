@@ -76,102 +76,75 @@
   }
   window.jasIcon = icon;
 
-  /* ---------------- Navigation model ---------------- */
+  /* ---------------- Navigation model (single landing page) ---------------- */
   var NAV = [
-    { label: "Home", href: "index.html", page: "home" },
-    {
-      label: "Solutions",
-      href: "index.html#solutions",
-      page: "solutions",
-      children: [
-        { label: "AI Flow & Sequence Design", desc: "Smarter conversations and follow-ups", href: "ai-solutions.html", page: "ai", icon: "flow" },
-        { label: "Website Development", desc: "Professional business websites", href: "website-development.html", page: "web", icon: "monitor" },
-      ],
-    },
-    { label: "How It Works", href: "index.html#how-it-works" },
-    { label: "About Founder", href: "about.html", page: "about" },
-    { label: "FAQ", href: "index.html#faq" },
+    { label: "Home", href: "#top" },
+    { label: "Our Solutions", href: "#solutions" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "About", href: "#about" },
+    { label: "FAQ", href: "#faq" },
   ];
-  var CTA = { label: "Get Your Business Assessment", href: "assessment.html" };
+  var CTA = { label: "Get Your Business Assessment", href: "#assessment" };
+
+  function waNumber() { return ((cfg.contact || {}).whatsappNumber || "").replace(/\D/g, ""); }
+  function waHref(text) {
+    var n = waNumber();
+    if (!n) return "#assessment";
+    return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  window.jasWaHref = waHref;
+  var WA_HELLO = "Hi Jasmine, I'd like to know more about Jasmine AI Solutions.";
 
   function logoHTML() {
     return (
-      '<a class="logo" href="index.html" aria-label="Jasmine AI Solutions — Home">' +
+      '<a class="logo" href="#top" aria-label="Jasmine AI Solutions, back to top">' +
       '<img class="logo-mark" src="assets/images/logo-mark.svg" alt="" width="36" height="36">' +
       '<span class="logo-text"><strong>Jasmine</strong> <span>AI Solutions</span></span></a>'
     );
   }
 
-  function renderHeader(el, page) {
-    var items = NAV.map(function (item, i) {
-      if (item.children) {
-        var active = item.children.some(function (c) { return c.page && c.page === page; });
-        var kids = item.children
-          .map(function (c) {
-            var cur = c.page && c.page === page ? ' aria-current="page"' : "";
-            return (
-              '<li><a href="' + c.href + '"' + cur + '><span class="dd-icon">' + icon(c.icon, "icon-sm") + "</span>" +
-              "<span><strong>" + c.label + "</strong><small>" + c.desc + "</small></span></a></li>"
-            );
-          })
-          .join("");
-        return (
-          '<li class="nav-item nav-item--has-dropdown' + (active ? " is-active" : "") + '">' +
-          '<button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-' + i + '">' + item.label +
-          '<svg class="chev icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>' +
-          '<ul class="dropdown" id="dd-' + i + '">' + kids + "</ul></li>"
-        );
-      }
-      var current = item.page && item.page === page ? ' aria-current="page"' : "";
-      return '<li class="nav-item"><a class="nav-link" href="' + item.href + '"' + current + ">" + item.label + "</a></li>";
-    }).join("");
-
+  function renderHeader(el) {
+    var items = NAV.map(function (n) { return '<li><a class="nav-link" href="' + n.href + '">' + n.label + "</a></li>"; }).join("");
+    var wa = waNumber()
+      ? '<a class="wa-link" href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + ((cfg.contact || {}).whatsappDisplay || "") + '">' + icon("whatsapp") + "<span>WhatsApp</span></a>"
+      : "";
     el.outerHTML =
-      '<header class="site-header" id="top">' +
-      '<div class="container header-inner">' +
-      logoHTML() +
+      '<header class="site-header">' +
+      '<div class="container header-inner">' + logoHTML() +
       '<nav class="main-nav" id="main-nav" aria-label="Main navigation">' +
       '<ul class="nav-list">' + items + "</ul>" +
-      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + CTA.label + "</a>" +
+      '<a class="btn btn-primary" href="' + CTA.href + '">' + CTA.label + "</a>" +
       "</nav>" +
+      '<div class="header-actions">' + wa +
+      '<a class="btn btn-primary btn-sm" href="' + CTA.href + '">' + CTA.label + "</a>" +
       '<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
       '<span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>' +
-      "</div></header>";
-  }
-
-  function contactItem(type) {
-    var c = cfg.contact || {};
-    if (type === "whatsapp") {
-      if (c.whatsappNumber) {
-        return '<li>' + icon("whatsapp") + '<a href="https://wa.me/' + encodeURIComponent(c.whatsappNumber) + '" target="_blank" rel="noopener">' + (c.whatsappDisplay || "WhatsApp") + "</a></li>";
-      }
-      return "<li>" + icon("whatsapp") + '<span class="placeholder-text">WhatsApp: coming soon</span></li>';
-    }
-    if (c.email) {
-      return "<li>" + icon("mail") + '<a href="mailto:' + c.email + '">' + c.email + "</a></li>";
-    }
-    return "<li>" + icon("mail") + '<span class="placeholder-text">Email: coming soon</span></li>';
+      "</div></div></header>";
   }
 
   function renderFooter(el) {
-    var links = NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("");
+    var c = cfg.contact || {};
     var year = new Date().getFullYear();
+    var quick = [["Home", "#top"], ["Our Solutions", "#solutions"], ["About", "#about"], ["Business Assessment", "#assessment"]]
+      .map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>"; }).join("");
+    var contact = waNumber()
+      ? '<li><a href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener">' + icon("whatsapp") + "WhatsApp: " + (c.whatsappDisplay || waNumber()) + "</a></li>"
+      : "";
+    if (c.email) contact += '<li><a href="mailto:' + c.email + '">' + icon("mail") + c.email + "</a></li>";
     el.outerHTML =
-      '<footer class="site-footer">' +
-      '<div class="container">' +
+      '<footer class="site-footer"><div class="container">' +
       '<div class="footer-top">' +
-      '<div class="footer-brand">' + logoHTML() +
-      "<p>" + (cfg.brand.description || "") + "</p></div>" +
-      '<div class="footer-col"><h4>Navigation</h4><ul>' + links + "</ul></div>" +
-      '<div class="footer-col"><h4>Solutions</h4><ul>' +
-      '<li><a href="ai-solutions.html">AI Flow &amp; Sequence Design</a></li>' +
-      '<li><a href="website-development.html">Website Development</a></li>' +
-      '<li><a href="assessment.html">Business Assessment</a></li></ul></div>' +
-      '<div class="footer-col"><h4>Contact</h4><ul class="footer-contact">' + contactItem("whatsapp") + contactItem("email") + "</ul>" +
-      '<a class="btn btn-light btn-sm" href="' + CTA.href + '">' + CTA.label + "</a></div>" +
+      '<div class="footer-brand">' + logoHTML() + "<p>" + (cfg.brand.tagline || "") + "</p></div>" +
+      '<div class="footer-col"><h4>Quick Links</h4><ul>' + quick + "</ul></div>" +
+      '<div class="footer-col"><h4>Contact</h4><ul>' + contact + "</ul></div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>&copy; ' + year + " Jasmine AI Solutions. All rights reserved.</span><span>Based in Malaysia</span></div>" +
-      "</div></footer>";
+      '<div class="footer-bottom"><span>&copy; ' + year + " Jasmine AI Solutions. All rights reserved.</span><span>Malaysia</span></div>" +
+      "</div></footer>" +
+      // Sticky conversion bar (mobile only; shown by main.js)
+      '<div class="sticky-bar" aria-label="Quick actions">' +
+      '<a class="btn btn-primary" href="' + CTA.href + '">' + CTA.label + "</a>" +
+      (waNumber() ? '<a class="btn btn-whatsapp" href="' + waHref(WA_HELLO) + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + icon("whatsapp") + "</a>" : "") +
+      "</div>";
   }
 
   /* ---------------- Boot ---------------- */
@@ -179,7 +152,7 @@
   var page = document.body.getAttribute("data-page") || "";
   var h = document.querySelector('[data-component="header"]');
   var f = document.querySelector('[data-component="footer"]');
-  if (h) renderHeader(h, page);
+  if (h) renderHeader(h);
   if (f) renderFooter(f);
 
   // Render any inline icon placeholders: <i data-icon="clock"></i>

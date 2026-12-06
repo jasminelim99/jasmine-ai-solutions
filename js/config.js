@@ -16,19 +16,22 @@ window.SITE_CONFIG = {
   contact: {
     // WhatsApp number in international format, digits only, e.g. "60123456789".
     // Leave empty until the official number is confirmed.
-    whatsappNumber: "",
-    whatsappDisplay: "", // e.g. "+60 12-345 6789"
+    whatsappNumber: "60182044589",
+    whatsappDisplay: "+60 18-204 4589",
     // Official business email, e.g. "hello@yourdomain.com".
     email: "",
   },
 
   form: {
-    // Where the Business Assessment is sent.
-    //   "none"     -> no backend connected yet. Visitors are told the form is
-    //                 not connected and NO success message is shown.
-    //   "endpoint" -> POST JSON to `endpoint` (your backend, CRM webhook,
-    //                 Make/Zapier hook, Formspree, Google Apps Script, etc.).
-    provider: "none",
+    // How the Business Assessment is delivered.
+    //   "whatsapp" -> (current) opens WhatsApp with the answers pre-filled.
+    //                 Nothing is sent until the visitor presses Send there.
+    //   "endpoint" -> POST JSON to `endpoint` (CRM webhook, database, form
+    //                 service). Success is shown only when the server confirms.
+    //   "none"     -> nothing connected; visitors are told nothing was sent.
+    provider: "whatsapp",
+    // Optional: also POST a copy to a CRM / webhook while using "whatsapp".
+    // Leave empty until you have one.
     endpoint: "",
     // Optional extra headers for the endpoint (never put secret keys here —
     // this file is public).

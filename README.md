@@ -1,53 +1,62 @@
-# Jasmine AI Solutions — Website
+# Jasmine AI Solutions — Landing Page (V2.0)
 
-A five-page static website (Home, Business Assessment, AI Flow & Sequence Design, Website Development, About Founder) on a lavender design system: Primary Purple #7655D9, Deep Purple #5637B8, Lavender #A994F4, Light Lavender #EEE9FF, Soft Background #F7F4FF, Dark Navy #17152B; Sora headings + DM Sans body. All colours, type and spacing live in `css/tokens.css`. It needs no build step or framework.
+A single responsive landing page for Malaysian SME owners. Its goal is to get visitors to complete the Business Assessment, which hands their answers to WhatsApp.
 
-## Pages
-| File | Page |
+- **Palette:** Primary #7650D9, Deep #5436B5, Lavender #C7B5FF, Soft Lavender #F1EBFF, Light BG #FCFAFF, Dark Text #17152A, Muted #77738A.
+- **Fonts:** Plus Jakarta Sans for headings and Inter for body.
+- **Muted text:** on tinted sections it is darkened slightly to #6B6780 to keep 4.5:1 contrast.
+
+All tokens are in `css/tokens.css`. There is no build step or framework.
+
+## Page sections (`index.html`)
+| Anchor | Section |
 |---|---|
-| `index.html` | Homepage (hero, challenges, solutions, how it works, why choose us, About Founder, FAQ, CTA) |
-| `assessment.html` | Business Assessment form (7 questions) |
-| `ai-solutions.html` | AI Flow & Sequence Design |
-| `website-development.html` | Website Development |
-| `about.html` | About Founder (linked from the menu and every “More About Jasmine” button) |
+| `#top` | Hero: portrait, link cards, CTAs |
+| `#business-challenges` | Challenges (three cards) |
+| `#solutions` | AI Flow & Sequence Design · Website Development |
+| `#ai-flow` | AI workflow canvas preview + three feature cards |
+| `#website` | Website desktop/mobile sample + two cards |
+| `#how-it-works` | Three steps |
+| `#about` | Meet Jasmine |
+| `#assessment` | Business Assessment form (7 questions) |
+| `#faq` | FAQ (four questions) |
+
+`assessment.html`, `ai-solutions.html`, `website-development.html` and `about.html` are redirect stubs. They forward old links to the matching anchor on `index.html`.
 
 ## Structure
 ```
-css/tokens.css        Design tokens: colours, type, spacing, radii, shadows
-css/styles.css        Shared components and responsive rules
-js/config.js          <- EDIT HERE: contact details, form integration, feature flags
-js/components.js      Shared header/nav, footer and icon set (same on every page)
-js/main.js            Mobile menu, dropdown, FAQ accordion, reveal animations, feature flags
-js/form-submit.js     Form delivery adapter (where to connect a backend, CRM or WhatsApp)
-js/assessment-form.js Assessment validation and UI states
-assets/images/        Founder portrait crops, logo, system screenshots
+css/tokens.css        Design tokens
+css/styles.css        Components and responsive rules (breakpoints 1180/1024/860/760/640)
+js/config.js          <- EDIT HERE: WhatsApp number, form delivery, feature flags
+js/components.js      Header, footer, mobile sticky bar, icon set
+js/main.js            Mobile menu, FAQ accordion, reveal animations, sticky bar, nav highlight
+js/form-submit.js     Form delivery: WhatsApp hand-off, optional CRM/webhook
+js/assessment-form.js Validation and on-page messages
+assets/images/        Founder crops, logo, system/ (AI canvas), samples/ (website sample)
 ```
+
+## How the assessment works
+1. The visitor fills in all seven questions. Every field is validated, and Q3 needs at least one platform.
+2. **Submit & Open WhatsApp** builds a formatted message with every answer and opens `wa.me/60182044589` with that message filled in.
+3. **Nothing is sent until the visitor presses Send in WhatsApp.** The page says so. It also shows an "Open WhatsApp" link, in case a pop-up blocker stopped the new tab, and a "Copy answers" button.
+
+The page never shows a "submitted" success message in WhatsApp mode.
+
+### Adding a CRM or database later
+All delivery code is in `js/form-submit.js` and is configured by `SITE_CONFIG.form` in `js/config.js`:
+- **Keep WhatsApp and also store a copy:** set `form.endpoint` (plus `form.headers` if needed). The same answers are POSTed as JSON in the background.
+- **Backend only:** set `form.provider = "endpoint"`. The success message appears only when the server returns a 2xx response.
+
+## Replacing images
+- **AI canvas:** `assets/images/system/ai-flow-canvas.jpg` (about 2:1). It only shows the "Beauty Centre" demo flow.
+- **Website sample:** `assets/images/samples/website-desktop.jpg` (1440×900) and `website-mobile.jpg` (780×1688). These are screenshots of this site and are labelled "Sample design / Not a client project". When a real client project is available (with permission), swap the files and update the caption in the `#website` section.
+- **Founder:** `assets/images/founder-*.jpg`, which are crops of the original photo.
 
 ## Preview locally
 ```
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-## Before going live
-1. **Contact details**: set `contact.whatsappNumber`, `whatsappDisplay` and `email` in `js/config.js`. Until then, the footer shows "details coming soon".
-2. **Form integration**: set `form.provider = "endpoint"` and `form.endpoint` to your backend, CRM webhook or form service. Until then, a valid submission shows a clear "not yet connected — your answers have not been sent" notice. The success message appears **only** when the endpoint returns a successful response.
-3. **Future sections**: once real content exists, switch on `features.aiDemos`, `features.websitePortfolio` or `features.testimonials` and fill in the commented card templates in the HTML. Until then, the placeholders are clearly labelled "Coming Soon" or "Design preview".
-
-## Editing content
-- FAQ: edit the `.faq-item` blocks in `index.html`.
-- Founder text and photos: the `#founder` section in `index.html` and the `about.html` page; the images are `assets/images/founder-*.jpg`.
-- Brand colours and fonts: `css/tokens.css`.
-
-## Photos (all replaceable)
-To swap a photo, overwrite the file with your own image under the same name, or change the `src` in the page.
-
-| File | Used on | Source |
-|---|---|---|
-| `assets/images/founder-hero.jpg` | Homepage hero, About page | Jasmine’s own portrait (cropped only, colours unchanged) |
-| `assets/images/founder-portrait.jpg` | Homepage “Meet Jasmine” | Jasmine’s own portrait (cropped only) |
-| `assets/images/founder-avatar.jpg` | Homepage name card, Assessment “Reviewed by Jasmine” | Jasmine’s own portrait (cropped only) |
-| `assets/images/founder-original.jpg` | Not shown on the site | Full original portrait, kept for future crops |
-| `assets/images/system/ai-workflow-canvas.jpg` | Homepage hero, AI page hero and screenshots | Jasmine’s own workflow canvas screenshot |
-| `assets/images/system/ai-assistant-workspace.jpg` | Homepage solutions, AI page screenshots | Jasmine’s own AI assistant workspace screenshot (phone number blurred) |
-
-The website “layout previews” are drawn in CSS (`.mock` in `css/styles.css`) and labelled as previews. They are not client projects. To show real projects, set `SITE_CONFIG.features.websitePortfolio = true` in `js/config.js` and add cards to the Portfolio section in `website-development.html`.
+## Not included on purpose
+- No testimonials, statistics or client results.
+- No social media links. Add them to the footer in `js/components.js` once you have real URLs.

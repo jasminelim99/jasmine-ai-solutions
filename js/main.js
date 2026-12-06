@@ -1,6 +1,7 @@
 /* ==========================================================================
    Jasmine AI Solutions — Site interactions
-   Mobile menu, dropdown, sticky header, FAQ accordion, reveal-on-scroll,
+   Mobile menu, sticky header, FAQ accordion, section highlight, sticky
+   mobile bar, screenshot tabs,
    and feature flags for future sections.
    ========================================================================== */
 (function () {
@@ -131,4 +132,31 @@
       });
     });
   });
+
+  /* ---------- Sticky mobile bar: after the hero, hidden at the form ---------- */
+  var bar = document.querySelector(".sticky-bar");
+  var hero = document.querySelector(".hero");
+  var assess = document.getElementById("assessment");
+  if (bar && hero && "IntersectionObserver" in window) {
+    var pastHero = false, atForm = false;
+    var update = function () { bar.classList.toggle("is-visible", pastHero && !atForm); };
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; update(); }).observe(hero);
+    if (assess) new IntersectionObserver(function (e) { atForm = e[0].isIntersecting; update(); }, { rootMargin: "0px 0px -30% 0px" }).observe(assess);
+  }
+
+  /* ---------- Highlight the nav link for the section in view ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    navLinks.forEach(function (l) { byId[l.getAttribute("href").slice(1)] = l; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (l) { l.classList.remove("is-current"); l.removeAttribute("aria-current"); });
+        var l = byId[en.target.id];
+        if (l) { l.classList.add("is-current"); l.setAttribute("aria-current", "true"); }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 })();

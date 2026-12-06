@@ -140,11 +140,11 @@
     });
   });
 
-  function showAlert(type, title, text) {
+  function showAlert(type, title, text, extraHTML) {
     alertBox.className = "form-alert form-alert--" + type + " is-visible";
     alertBox.innerHTML =
-      window.jasIcon(type === "error" ? "alert" : "info") +
-      "<div><strong>" + title + "</strong><p>" + text + "</p></div>";
+      window.jasIcon(type === "error" ? "alert" : "whatsapp") +
+      "<div><strong>" + title + "</strong><p>" + text + "</p>" + (extraHTML || "") + "</div>";
     alertBox.setAttribute("role", type === "error" ? "alert" : "status");
     alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -160,7 +160,7 @@
       budget: form.elements.budget.value.trim(),
       contact: {
         fullName: form.elements.fullName.value.trim(),
-        whatsapp: normalisePhone(form.elements.whatsapp.value.trim()),
+        whatsapp: form.elements.whatsapp.value.trim().replace(/\s+/g, " "),
         email: form.elements.email.value.trim(),
       },
       preferredConsultationDate: form.elements.preferredDate.value,
@@ -170,7 +170,7 @@
   function setLoading(loading) {
     if (!submitBtn) return;
     submitBtn.disabled = loading;
-    submitBtn.innerHTML = loading ? "Submitting…" : submitLabel;
+    submitBtn.innerHTML = loading ? "Opening WhatsApp…" : submitLabel;
   }
 
   form.addEventListener("submit", function (e) {
@@ -201,20 +201,32 @@
     setLoading(true);
     window.JasForms.submit("business-assessment", collect()).then(function (result) {
       setLoading(false);
-      if (result.status === "sent") {
+      if (result.status === "handoff") {
+        // WhatsApp has the answers, but nothing is sent until the visitor presses Send.
+        showAlert(
+          "notice",
+          result.opened ? "Almost done. Press Send in WhatsApp." : "Open WhatsApp to send your answers.",
+          (result.opened
+            ? "WhatsApp has opened with your answers filled in. They are not sent until you press Send there."
+            : "Your browser didn't open WhatsApp automatically. Use the button below; your answers are not sent until you press Send in WhatsApp."),
+          '<div class="btn-row"><a class="btn btn-whatsapp btn-sm" href="' + result.url + '" target="_blank" rel="noopener">' +
+            window.jasIcon("whatsapp") + "Open WhatsApp</a>" +
+            '<button class="btn btn-secondary btn-sm" type="button" data-copy>Copy answers</button></div>'
+        );
+        var copyBtn = alertBox.querySelector("[data-copy]");
+        if (copyBtn) copyBtn.addEventListener("click", function () {
+          var done = function () { copyBtn.textContent = "Copied"; };
+          if (navigator.clipboard) navigator.clipboard.writeText(result.message).then(done, function () {});
+        });
+      } else if (result.status === "sent") {
         form.hidden = true;
         successBox.classList.add("is-visible");
         successBox.setAttribute("tabindex", "-1");
         successBox.focus();
-        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (result.status === "not_configured") {
-        showAlert(
-          "notice",
-          "Form integration not yet connected — your answers have not been sent.",
-          "This assessment form is ready, but it still needs to be connected to a backend, CRM or WhatsApp workflow before submissions can be received. Your answers are still on this page."
-        );
+        showAlert("error", "This form isn't connected yet. Your answers have not been sent.", "Please contact us on WhatsApp instead. Your answers are still on this page.");
       } else {
-        showAlert("error", "Something went wrong — your assessment was not sent.", (result.message || "") + " Your answers are still on this page, so you can try again.");
+        showAlert("error", "Something went wrong. Your answers were not sent.", (result.message || "") + " Your answers are still on this page, so you can try again.");
       }
     });
   });

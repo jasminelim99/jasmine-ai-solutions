@@ -1,72 +1,74 @@
 /* ==========================================================================
-   Jasmine AI Solutions — Design tokens (V3, lavender)
-   Change colours, type, spacing and radii here; every page uses these.
+   Jasmine AI Solutions — Design tokens (landing page V2.0)
+   Change colours, type, spacing and radii here; the whole page uses these.
    ========================================================================== */
 :root {
   /* Brand palette */
-  --purple: #7655D9;          /* Primary Purple: buttons, links, icons */
-  --purple-deep: #5637B8;     /* Deep Purple: hover, text on lavender */
-  --lavender: #A994F4;        /* Lavender: gradients, accents (not for small text) */
-  --lavender-light: #EEE9FF;  /* Light Lavender: badges, icon tiles */
-  --bg-soft: #F7F4FF;         /* Soft Background: alternate sections */
+  --purple: #7650D9;          /* Primary Purple: buttons, links, icons (5.4:1 on white) */
+  --purple-deep: #5436B5;     /* Deep Purple: hover, text on lavender */
+  --lavender: #C7B5FF;        /* Lavender: gradients, accents (never small text) */
+  --lavender-soft: #F1EBFF;   /* Soft Lavender: badges, icon tiles, tinted sections */
+  --bg-light: #FCFAFF;        /* Light Background */
   --white: #FFFFFF;
-  --navy: #17152B;            /* Dark Navy: headings, body text, footer */
+  --text: #17152A;            /* Dark Text */
+  --text-muted: #77738A;      /* Muted Text: on white only (4.6:1) */
+  --text-muted-tint: #6B6780; /* Muted Text on tinted backgrounds (4.7:1 on Soft Lavender) */
 
-  /* Derived colours (all pass WCAG AA on white and --bg-soft) */
-  --text: var(--navy);
-  --text-muted: #5D5A73;      /* 6.6:1 on white */
-  --text-on-dark: #B9B3D6;    /* 8.9:1 on navy */
-  --line: #E7E1F8;
-  --line-strong: #D3C8F6;
+  /* Supporting colours */
+  --line: #ECE6FA;
+  --line-strong: #D9CDFB;
+  --footer-bg: #2B1D63;
+  --footer-text: #E4DCFF;     /* 8.8:1 on the footer */
+  --whatsapp: #1F9D55;
   --error: #B3261E;
   --error-bg: #FDECEA;
-  --notice: #6A4B00;
-  --notice-bg: #FFF6DF;
-  --success: #1E7A4C;
+  --notice: #4A2FA3;
+  --notice-bg: #F1EBFF;
 
   /* Gradients */
-  --grad-button: linear-gradient(135deg, #8667E6 0%, var(--purple) 45%, var(--purple-deep) 100%);
+  --grad-button: linear-gradient(135deg, #8A66EA 0%, var(--purple) 45%, var(--purple-deep) 100%);
   --grad-stage:
-    radial-gradient(120% 90% at 100% 0%, rgba(169, 148, 244, .55) 0%, rgba(169, 148, 244, 0) 60%),
-    radial-gradient(90% 80% at 0% 100%, rgba(238, 233, 255, 1) 0%, rgba(238, 233, 255, 0) 70%),
-    linear-gradient(160deg, #F1ECFF 0%, #E3DAFF 55%, #CFC1FB 100%);
-  --grad-tile: linear-gradient(145deg, #F4F0FF 0%, #E4DBFF 100%);
-  --grad-dark: radial-gradient(80% 120% at 100% 0%, rgba(169, 148, 244, .45), rgba(169, 148, 244, 0) 60%),
-               linear-gradient(140deg, var(--purple-deep) 0%, #2B1F66 55%, var(--navy) 100%);
+    radial-gradient(70% 90% at 100% 0%, rgba(199, 181, 255, .85) 0%, rgba(199, 181, 255, 0) 65%),
+    radial-gradient(60% 80% at 0% 100%, rgba(241, 235, 255, 1) 0%, rgba(241, 235, 255, 0) 70%),
+    linear-gradient(160deg, #F4EFFF 0%, #E6DCFF 60%, #D6C7FF 100%);
+  --grad-tile: linear-gradient(145deg, #F6F2FF 0%, #E9E0FF 100%);
+  --grad-dark:
+    radial-gradient(70% 120% at 100% 0%, rgba(199, 181, 255, .40), rgba(199, 181, 255, 0) 60%),
+    linear-gradient(140deg, var(--purple-deep) 0%, #3B2785 55%, var(--footer-bg) 100%);
 
   /* Typography */
-  --font-head: "Sora", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-h1: clamp(2.35rem, 1.55rem + 3.3vw, 4.1rem);
-  --fs-h2: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+  --font-head: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.4rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 1.9vw, 2.85rem);
   --fs-h3: 1.2rem;
-  --fs-lead: clamp(1.06rem, 1rem + .3vw, 1.22rem);
-  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.05rem, 1rem + .3vw, 1.2rem);
+  --fs-body: 1rem;
   --fs-small: .9rem;
-  --fs-xs: .8125rem;          /* smallest text on the site (13px) */
+  --fs-xs: .8125rem;          /* smallest text on the page (13px) */
 
   /* Spacing (4px base) */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
   --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
   --space-9: 56px; --space-10: 72px; --space-11: 96px;
-  --section-y: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --section-y: clamp(4.5rem, 3rem + 5vw, 7.5rem);
 
   /* Layout */
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
   --header-h: 76px;
 
-  /* Radii: larger for containers, smaller for controls */
+  /* Radii: containers larger, controls smaller */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 36px;
   --radius-pill: 999px;
 
-  /* Shadows (purple-tinted, soft) */
-  --shadow-sm: 0 1px 2px rgba(23, 21, 43, .05), 0 4px 12px -6px rgba(86, 55, 184, .12);
-  --shadow-md: 0 1px 2px rgba(23, 21, 43, .04), 0 18px 40px -18px rgba(86, 55, 184, .28);
-  --shadow-lg: 0 2px 6px rgba(23, 21, 43, .05), 0 40px 80px -30px rgba(56, 33, 140, .38);
+  /* Shadows (soft, purple-tinted) */
+  --shadow-sm: 0 1px 2px rgba(23, 21, 42, .05), 0 6px 16px -8px rgba(84, 54, 181, .16);
+  --shadow-md: 0 1px 2px rgba(23, 21, 42, .04), 0 20px 44px -20px rgba(84, 54, 181, .30);
+  --shadow-lg: 0 2px 6px rgba(23, 21, 42, .05), 0 44px 90px -34px rgba(64, 38, 150, .42);
 
   /* Motion */
   --ease: cubic-bezier(.22, .8, .24, 1);
