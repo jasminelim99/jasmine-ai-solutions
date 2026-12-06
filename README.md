@@ -63,3 +63,11 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Design skills for Claude Code
 `.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
+
+## Deploying (Vercel)
+This is a static site, so there is no build command and no environment variables. Settings live in `js/config.js`.
+- `vercel.json` sets security headers and caching for `assets/`.
+- `.vercelignore` keeps `.claude/` and `README.md` off the live site.
+- `404.html` is the not-found page.
+
+In Vercel, import the GitHub repository with Framework Preset **Other** and leave the build and output settings empty.
