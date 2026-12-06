@@ -60,8 +60,8 @@ All delivery code is in `js/form-submit.js` and is configured by `SITE_CONFIG.fo
 ## App icon (mascot)
 The purple robot mascot is the site icon. The original is `assets/images/jasmine-ai-mascot.jpg` (1024×1024).
 - **Browser tab:** `favicon.ico` (16/32/48) plus `icons/favicon-16.png` and `favicon-32.png`.
-- **iPhone / iPad:** `icons/apple-touch-icon.png` (180×180, white background; iOS rounds the corners).
-- **Android / Add to Home Screen:** `site.webmanifest` with `icons/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (extra padding so Android can crop it to a circle).
+- **iPhone / iPad:** `/apple-touch-icon.png` at the site root (180×180, white background; iOS rounds the corners).
+- **Android / Add to Home Screen:** `site.webmanifest` with `icons/icon-192.png`, `/icon.png` (512×512) and `icon-maskable-512.png` (extra padding so Android can crop it to a circle).
 - **Navigation logo:** `icons/mascot-mark.png`, shown at 36px beside the brand name in the header and footer.
 
 To change the icon, replace these files with new ones of the same sizes and names. Browsers cache icons, so a new one can take a while to appear.
