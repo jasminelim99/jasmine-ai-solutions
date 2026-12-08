@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernlight Weddings Demo</title>
+<meta name="claude:search" content="A demo website for a fictional wedding planning studio, with an illustrated floral arch hero, services, packages with prices, a planning process and FAQ. Its inquiry form drives a live AI follow-up flow that drafts the reply, recommends a package and schedules follow-ups as you type. Blush, wine and sage palette with an elegant serif; a landing page and lead-automation showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a wedding studio's site, plus a working demo of its AI inquiry flow
+   IDEA a letterpress wedding suite: invitation card, RSVP card and a planner's run-of-day sheet
+   PICTURE an illustrated floral arch over a set table at dusk; below, the inquiry form beside a live follow-up timeline
+   COLOUR blush ground, deep wine ink, sage foliage, one gold accent for what matters
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT laptop: nav, title across top, scene full width beneath; phone: title, scene, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbefec,#221319);--panel:light-dark(#ffffff,#2e1a22);--blush:light-dark(#f2d6d1,#3a2029);--ink:light-dark(#3b1d2a,#f6e6e8);--soft:light-dark(#6d4a57,#cdb0ba);--sage:light-dark(#7f9a7a,#8fae8a);--sage2:light-dark(#5f7b5b,#6f8f6b);--gold:light-dark(#a97a2c,#e0b35f);--line:light-dark(#e6c9c3,#4a2c36);--wine:light-dark(#3b1d2a,#140a0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav .links a{text-decoration:none;font-size:15px;padding:10px 0}
+nav .links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px "Jost",sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .top p{font-size:18px;color:var(--soft);max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.scene{margin-top:32px;height:clamp(260px,36vw,440px);border-radius:24px 24px 0 0;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.sway{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}html{scroll-behavior:auto}}
+.wine{background:var(--wine);color:#f6e6e8}
+.wine .soft{color:#cdb0ba}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.svc div{border-top:1px solid #6d4a57;padding-top:16px}
+.svc h3{margin-bottom:8px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card.feat{box-shadow:inset 0 0 0 2px var(--gold)}
+.price{font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;white-space:nowrap}
+.card ul{margin:0;padding-left:18px;color:var(--soft)}
+.card li{margin:4px 0}
+.tag{align-self:flex-start;font-size:13px;color:var(--gold);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;counter-reset:s}
+.steps div{position:relative;padding-top:56px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;font:500 48px/1 "Cormorant Garamond",serif;color:var(--sage2)}
+.steps p,.svc p{color:inherit;opacity:.85}
+.demo{background:var(--blush)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:28px;align-items:start}
+form{background:var(--panel);border-radius:18px;padding:24px;display:grid;gap:14px;border:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px "Jost",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.flow{background:var(--panel);border-radius:18px;padding:24px;border:1px solid var(--line);position:sticky;top:80px}
+.flow ol{list-style:none;margin:16px 0 0;padding:0}
+.flow li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.when{font:600 15px "Jost",sans-serif;color:var(--gold);white-space:nowrap}
+.flow b{display:block;font-weight:600}
+.flow .msg{margin-top:8px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-line}
+.score{display:flex;align-items:center;gap:12px;margin-top:8px}
+.meter{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.score span{white-space:nowrap;font-weight:600}
+.status{margin-top:14px;font-weight:500;color:var(--sage2)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px}
+details p{color:var(--soft);padding-bottom:12px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+footer h2{margin-bottom:12px}
+footer p{color:#cdb0ba}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid,.faq{grid-template-columns:minmax(0,1fr)}.flow{position:static}}
+@media(max-width:720px){.hero .top,.svc,.pk,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps,.row2{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Fernlight Weddings</a>
+  <div class="links"><a href="#services">Services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquire">Inquire</a><a href="#faq">FAQ</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <h1>Weddings planned with calm, down to the last place card</h1>
+    <div>
+      <p>Full planning, partial planning and day-of coordination for couples who want a beautiful day without spreadsheets taking over their year.</p>
+      <div class="acts"><a class="btn" href="#inquire">Check your date</a><a class="btn ghost" href="#packages">See packages</a></div>
+    </div>
+  </div>
+  <div class="scene" aria-label="Illustration of a floral arch over a set wedding table at dusk">
+    <svg id="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+  </div>
+</div></header>
+
+<section class="band wine" id="services"><div class="wrap">
+  <h2>What we take off your plate</h2>
+  <div class="svc">
+    <div><h3>Full planning</h3><p>From the first venue tour to the last song. Budget, vendors, design, guest logistics and a timeline everyone can follow.</p></div>
+    <div><h3>Design and styling</h3><p>A mood board that becomes a real room: florals, tablescapes, stationery and lighting chosen as one look.</p></div>
+    <div><h3>Day-of coordination</h3><p>We take over eight weeks out, confirm every vendor and run the day so you never check your phone.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="packages"><div class="wrap">
+  <h2>Packages</h2>
+  <div class="pk" id="pk"></div>
+  <p class="note" style="margin-top:16px">Sample business and prices for demonstration.</p>
+</div></section>
+
+<section class="band wine" id="process"><div class="wrap">
+  <h2>How planning with us works</h2>
+  <div class="steps">
+    <div><h3>Discovery call</h3><p>Thirty minutes on your date, guest count, budget and the feeling you want the day to have.</p></div>
+    <div><h3>Proposal</h3><p>A package, a draft budget split and three venues worth seeing, within two working days.</p></div>
+    <div><h3>Design and vendors</h3><p>Mood board, shortlisted vendors and a shared planning board with every deadline on it.</p></div>
+    <div><h3>The day</h3><p>A run sheet to the minute, a lead planner on site and nothing for you to carry.</p></div>
+  </div>
+</div></section>
+
+<section class="band demo" id="inquire"><div class="wrap">
+  <h2>Check your date</h2>
+  <p style="margin-top:12px;max-width:40em">Fill in the form and watch the AI follow-up flow build itself on the right: the instant reply, the package it recommends and the follow-ups it schedules.</p>
+  <div class="dgrid">
+    <form id="f" novalidate>
+      <div class="row2">
+        <label for="n1">Your name<input id="n1" value="Maya" autocomplete="given-name"></label>
+        <label for="n2">Partner's name<input id="n2" value="Daniel"></label>
+      </div>
+      <label for="em">Email<input id="em" type="email" value="maya@example.com" autocomplete="email"></label>
+      <div class="row2">
+        <label for="dt">Wedding date<input id="dt" type="date"></label>
+        <label for="gc">Guests<input id="gc" type="number" min="2" max="600" value="120" inputmode="numeric"></label>
+      </div>
+      <div class="row2">
+        <label for="bd">Total budget<select id="bd"><option value="15000">Under $20k</option><option value="30000" selected>$20k to $40k</option><option value="55000">$40k to $70k</option><option value="90000">Over $70k</option></select></label>
+        <label for="vn">Venue booked?<select id="vn"><option value="no" selected>Not yet</option><option value="yes">Yes</option></select></label>
+      </div>
+      <label for="ms">Anything else<textarea id="ms">Garden ceremony, lots of greenery, dinner outdoors if the weather lets us.</textarea></label>
+      <button class="btn" type="submit">Send inquiry</button>
+      <p class="note">Demo only: nothing is sent anywhere.</p>
+    </form>
+    <div class="flow" aria-live="polite">
+      <h3>AI follow-up flow</h3>
+      <ol id="fl"></ol>
+      <p class="status" id="st"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
+  <h2>Questions couples ask</h2>
+  <div>
+    <details open><summary>How far ahead should we book?</summary><p>For full planning, ten to fourteen months is ideal. Day-of coordination can start as late as three months out if the date is free.</p></details>
+    <details><summary>Do you travel for destination weddings?</summary><p>Yes. Travel and accommodation for the planning team are quoted separately once the location is set.</p></details>
+    <details><summary>Will you work with vendors we already booked?</summary><p>Always. We bring them into the shared timeline and confirm their details in the final eight weeks.</p></details>
+    <details><summary>What happens after I send the form?</summary><p>You get a personal reply within minutes with a suggested package and a link to book your discovery call. A planner reviews every inquiry before the call.</p></details>
+  </div>
+</div></section>
+
+<footer class="band wine"><div class="wrap">
+  <div><h2>Fernlight Weddings</h2><p>A sample wedding planning studio, built as a website and lead-automation demo by Jasmine AI Solutions.</p></div>
+  <div><h3>Studio</h3><p>Tuesday to Saturday, 10am to 6pm<br>Phone (555) 014-2290<br>hello@fernlight.example</p></div>
+  <div><h3>Next step</h3><p style="margin-bottom:14px">Tell us your date and we will reply today.</p><a class="btn" style="background:#f6e6e8;color:#3b1d2a" href="#inquire">Check your date</a></div>
+</div></footer>
+
+<script>
+{
+const pk=[
+  {n:'Day-of coordination',p:2400,t:'From 8 weeks out',f:['Vendor confirmations','Run sheet to the minute','Rehearsal and 12 hours on the day','Two coordinators on site']},
+  {n:'Partial planning',p:5800,t:'From 6 months out',tag:'Most chosen',f:['Everything in day-of','Vendor shortlists and bookings','Budget tracker and planning board','Design consult and mood board']},
+  {n:'Full planning',p:11500,t:'From 12 months out',f:['Everything in partial','Venue search and tours','Full design and styling','Guest travel and welcome events']}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'$'+v.toLocaleString('en-US');
+$('pk').innerHTML=pk.map(x=>`<div class="card${x.tag?' feat':''}">${x.tag?`<span class="tag">${x.tag}</span>`:''}<h3>${x.n}</h3><div class="price">${money(x.p)}</div><p class="note">${x.t}</p><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn ghost" href="#inquire" style="margin-top:auto">Ask about this</a></div>`).join('');
+
+/* default date: about 10 months ahead, a Saturday, in local time */
+const d0=new Date();d0.setMonth(d0.getMonth()+10);d0.setDate(d0.getDate()+((6-d0.getDay()+7)%7));
+const pad=n=>String(n).padStart(2,'0');
+$('dt').value=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
+
+function plan(){
+  const a=$('n1').value.trim()||'there',b=$('n2').value.trim();
+  const g=Math.max(0,+$('gc').value||0),bud=+$('bd').value,venue=$('vn').value==='yes';
+  const [y,m,d]=($('dt').value||'').split('-').map(Number);
+  const date=y?new Date(y,m-1,d):null,now=new Date();now.setHours(0,0,0,0);
+  const months=date?Math.round((date-now)/2.63e9):null;
+  const nice=date?date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'your date';
+  let k=months!==null&&months<5?0:(months!==null&&months>=10&&bud>=55000&&!venue?2:1);
+  const p=pk[k];
+  let s=40;
+  if(months!==null&&months>=6)s+=20;else if(months!==null&&months>=3)s+=10;
+  if(bud>=30000)s+=20;else s+=8;
+  if(g>=60)s+=10;
+  if($('ms').value.trim().length>20)s+=10;
+  s=Math.min(100,s);
+  const who=b?`${a} and ${b}`:a;
+  const per=g?Math.round(bud/g):0;
+  const late=months!==null&&months<0;
+  const steps=[
+    {w:'Instantly',h:'Personal reply sent',m:`Hi ${who},\n\nCongratulations! ${nice} is open on our calendar${late?' (that date has passed, so we will confirm a new one on the call)':''}. For ${g} guests at your budget, we would suggest ${p.n} (${money(p.p)}).\n\nPick a time for a 30 minute discovery call here: fernlight.example/call\n\nWarmly,\nThe Fernlight team`},
+    {w:'1 minute',h:'Lead scored and added to CRM',score:s},
+    {w:'5 minutes',h:'Planner briefed',m:`${who} · ${nice} · ${g} guests · about ${money(per)} per guest · venue ${venue?'booked':'not booked'}${venue?'':' · send 3 garden venue ideas'}`},
+    {w:'Day 2',h:'Follow-up if no call booked',m:`Short note with a sample ${p.n.toLowerCase()} timeline and the call link again.`},
+    {w:'Day 7',h:'Inspiration email',m:`A mood board built from their message: "${$('ms').value.trim().slice(0,70)||'your wedding style'}${$('ms').value.trim().length>70?'…':''}"`},
+    {w:'Day 14',h:'Last touch, then pause',m:'A friendly check-in. If there is no reply, the lead moves to a monthly newsletter and stops getting reminders.'}
+  ];
+  $('fl').innerHTML=steps.map(x=>`<li><span class="when">${x.w}</span><div><b>${esc(x.h)}</b>${x.m?`<div class="msg">${esc(x.m)}</div>`:''}${x.score!==undefined?`<div class="score"><div class="meter"><i style="width:${x.score}%"></i></div><span>${x.score} / 100 ${x.score>=80?'hot':x.score>=60?'warm':'nurture'}</span></div>`:''}</div></li>`).join('');
+}
+['input','change'].forEach(e=>$('f').addEventListener(e,()=>{plan();$('st').textContent=''}));
+$('f').addEventListener('submit',e=>{e.preventDefault();plan();$('st').textContent='Flow started: the reply above would go out now and the follow-ups are scheduled. (Demo, nothing was sent.)'});
+plan();
+
+/* scene */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const leaf=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${10*r}" ry="${4.5*r}" fill="${c}" transform="rotate(${Math.round(rnd()*180)} ${x} ${y})"/>`;
+const rose=(x,y,r,c)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.25}" cy="${y-r*.25}" r="${r*.55}" fill="#fff" opacity=".35"/><path d="M${x-r*.5} ${y} q${r*.5} ${-r*.6} ${r} 0" stroke="#7a3b4c" stroke-width="1.5" fill="none" opacity=".5"/></g>`;
+let arch='',cx=600,cy=360,R=230;
+for(let i=0;i<=60;i++){const t=Math.PI*(1-i/60),x=cx+Math.cos(t)*R,y=cy-Math.sin(t)*R*1.05;
+  for(let j=0;j<3;j++)arch+=leaf(x+(rnd()-.5)*40,y+(rnd()-.5)*30,1+rnd(),j%2?'#7f9a7a':'#5f7b5b');
+  if(i%3===0&&(i<26||i>34))arch+=rose(x+(rnd()-.5)*20,y+(rnd()-.5)*16,9+rnd()*9,['#f3c6c6','#e8a4ad','#fff4ef'][i%3===0?Math.floor(rnd()*3):0]);}
+let lights='';for(let i=0;i<=24;i++){const x=i*50,y=40+Math.sin(i/24*Math.PI*2)*12+(i%6)*4;lights+=`<circle cx="${x}" cy="${y}" r="5" fill="#ffe7b0"/><circle cx="${x}" cy="${y}" r="13" fill="#ffe7b0" opacity=".18"/>`;}
+let chairs='';[[330,1],[870,-1]].forEach(([x,s])=>{chairs+=`<g transform="translate(${x} 0) scale(${s} 1)"><rect x="-10" y="300" width="8" height="110" fill="#d9b77a"/><rect x="-10" y="300" width="60" height="8" rx="3" fill="#e9cf98"/><rect x="-10" y="355" width="70" height="10" rx="3" fill="#c9a160"/><rect x="52" y="360" width="7" height="50" fill="#b8904f"/></g>`});
+const candles=[540,575,625,660].map((x,i)=>`<rect x="${x-4}" y="${335-i%2*14}" width="8" height="${30+i%2*14}" fill="#fff8ef"/><ellipse cx="${x}" cy="${328-i%2*14}" rx="4" ry="8" fill="#ffcf6b"/><circle cx="${x}" cy="${328-i%2*14}" r="16" fill="#ffcf6b" opacity=".15"/>`).join('');
+$('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f3b52"/><stop offset=".7" stop-color="#e7a3a2"/><stop offset="1" stop-color="#f6cdb8"/></linearGradient><linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecd6d4"/></linearGradient></defs>
+<rect width="1200" height="440" fill="url(#sky)"/>
+<path d="M0 300 Q200 250 420 285 T840 270 T1200 290 V440 H0Z" fill="#9db29a" opacity=".55"/>
+<path d="M0 340 Q300 300 600 330 T1200 320 V440 H0Z" fill="#7f9a7a"/>
+<g class="sway"><path d="M0 40 Q300 75 600 40 T1200 40" stroke="#4a2c36" stroke-width="1.5" fill="none" opacity=".6"/>${lights}</g>
+<rect x="${cx-R-6}" y="150" width="12" height="260" fill="#c9a160"/><rect x="${cx+R-6}" y="150" width="12" height="260" fill="#b8904f"/>
+${arch}
+<ellipse cx="600" cy="420" rx="420" ry="18" fill="#3b1d2a" opacity=".18"/>
+${chairs}
+<path d="M420 360 H780 L800 420 H400Z" fill="url(#cloth)"/><rect x="415" y="352" width="370" height="12" rx="4" fill="#fff"/>
+${candles}
+<g>${[0,1,2,3,4,5,6,7].map(i=>rose(560+i*11,345-((i*7)%10),7+(i%3)*2,['#e8a4ad','#fff4ef','#f3c6c6'][i%3])).join('')}${[0,1,2,3,4,5].map(i=>leaf(550+i*20,352,1.2,'#5f7b5b')).join('')}</g>
+<rect x="455" y="350" width="34" height="5" rx="2" fill="#a97a2c"/><rect x="710" y="350" width="34" height="5" rx="2" fill="#a97a2c"/>`;
+}
+</script>
+</body>
+</html>
