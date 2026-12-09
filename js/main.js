@@ -166,4 +166,18 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
+
+  /* ---------- Hero mascot video ---------- */
+  // Respect "reduce motion" (show the still poster) and pause while off-screen to save battery.
+  var mascot = document.querySelector(".hero-mascot-video");
+  if (mascot) {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var tryPlay = function () { var p = mascot.play(); if (p && p.catch) p.catch(function () {}); };
+    if (still) {
+      mascot.removeAttribute("autoplay");
+      mascot.pause();
+    } else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) tryPlay(); else mascot.pause(); }).observe(mascot);
+    }
+  }
 })();

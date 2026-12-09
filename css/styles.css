@@ -107,6 +107,11 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .hero { padding: clamp(2.5rem, 1.5rem + 4vw, 4.75rem) 0 var(--section-y); }
 .hero-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8) var(--space-10); align-items: end; margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem); }
 .hero-side .lead { margin-bottom: var(--space-6); max-width: 34ch; }
+.hero-head:has(.hero-mascot) { align-items: center; }
+.hero-copy .hero-side { margin-top: var(--space-6); }
+/* Animated mascot (right side of the hero). The panel colour matches the video's own background. */
+.hero-mascot { width: clamp(240px, 25vw, 340px); aspect-ratio: 9 / 16; border-radius: var(--radius-xl); overflow: hidden; background: #DDCFF0; justify-self: end; }
+.hero-mascot-video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .stage { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: var(--grad-stage); padding: clamp(20px, 3vw, 44px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); animation: stage-in 900ms var(--ease) both; }
 @keyframes stage-in { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: none; } }
 .stage-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 40px); align-items: stretch; }
@@ -356,6 +361,16 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
   .sticky-bar .btn-whatsapp { width: 48px; min-height: 48px; padding: 0; }
   .sticky-bar .btn-whatsapp .icon { width: 22px; height: 22px; }
   .site-footer { padding-bottom: 96px; }
+}
+@media (min-width: 701px) {
+  /* Tablet and desktop: copy left, mascot right */
+  .hero-head:has(.hero-mascot) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+@media (max-width: 1024px) and (min-width: 701px) {
+  .hero-mascot { width: clamp(200px, 30vw, 280px); }
+}
+@media (max-width: 700px) {
+  .hero-mascot { justify-self: center; width: min(64vw, 280px); }
 }
 @media (max-width: 640px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }

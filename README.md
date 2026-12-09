@@ -66,6 +66,12 @@ The purple robot mascot is the site icon. The original is `assets/images/jasmine
 
 To change the icon, replace these files with new ones of the same sizes and names. Browsers cache icons, so a new one can take a while to appear.
 
+## Hero mascot video
+The animated mascot on the right of the hero is `assets/video/jasmine-mascot.webm` (most browsers) with `jasmine-mascot.mp4` as the fallback (Safari/iPhone). `jasmine-mascot-poster.jpg` shows while it loads, and for visitors who turn on "reduce motion".
+- Made from the original Kling clip: 720×1280, no sound, played forward then backward so the loop has no jump (10 s).
+- Autoplays muted, loops, plays inline, no controls; pauses when scrolled out of view.
+- To replace it, keep the same file names and a 9:16 shape.
+
 ## Preview locally
 ```
 python3 -m http.server 8000   # then open http://localhost:8000
