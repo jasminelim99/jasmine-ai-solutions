@@ -34,6 +34,9 @@ window.JAS_LANG.zh = {
   "hero.lead": "实用的 AI 与数字化方案，让日常营运更简单。",
   "hero.aiSub": "有条理的客户跟进流程",
   "hero.webSub": "企业网站与营销着陆页",
+  "hero.decoChat": "你好 Jasmine！",
+  "hero.decoFlow": "AI 自动跟进",
+  "hero.decoFlowSub": "已排程",
 
   /* Services (shared names) */
   "svc.ai": "AI 流程与<wbr>跟进序列设计",

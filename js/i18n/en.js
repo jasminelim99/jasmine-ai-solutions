@@ -34,6 +34,9 @@ window.JAS_LANG.en = {
   "hero.lead": "Practical AI and digital solutions to simplify your business operations.",
   "hero.aiSub": "Structured follow-up workflows",
   "hero.webSub": "Business websites & landing pages",
+  "hero.decoChat": "Hi Jasmine!",
+  "hero.decoFlow": "AI Follow-up",
+  "hero.decoFlowSub": "Scheduled",
 
   /* Services (shared names) */
   "svc.ai": "AI Flow & Sequence Design",
