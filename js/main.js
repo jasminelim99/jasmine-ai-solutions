@@ -176,8 +176,17 @@
     if (still) {
       mascot.removeAttribute("autoplay");
       mascot.pause();
-    } else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (e) { if (e[0].isIntersecting) tryPlay(); else mascot.pause(); }).observe(mascot);
+    } else {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { if (e[0].isIntersecting) tryPlay(); else mascot.pause(); }).observe(mascot);
+      }
+      // If the browser blocked autoplay (e.g. iPhone/iPad Low Power Mode), start on the visitor's first touch or scroll.
+      var EVENTS = ["touchend", "click", "keydown", "scroll"];
+      var kick = function () { if (mascot.paused) tryPlay(); };
+      EVENTS.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
+      mascot.addEventListener("playing", function () {
+        EVENTS.forEach(function (ev) { window.removeEventListener(ev, kick); });
+      }, { once: true });
     }
   }
 })();

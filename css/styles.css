@@ -113,6 +113,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .hero-visual { position: relative; width: clamp(320px, 36vw, 480px); justify-self: end; margin: 0 clamp(20px, 3vw, 44px) 0 clamp(36px, 4vw, 64px); }
 .hero-arch { position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 999px 999px var(--radius-xl) var(--radius-xl); background: linear-gradient(180deg, #E4D6F5 0%, #DFCEF0 55%); box-shadow: var(--shadow-lg); }
 .hero-mascot-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transform: scale(1.04); transform-origin: 50% 0; pointer-events: none; }
+/* iOS Low Power Mode blocks autoplay and shows a big play button: hide it, the poster image stays */
+.hero-mascot-video::-webkit-media-controls, .hero-mascot-video::-webkit-media-controls-start-playback-button, .hero-mascot-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
 .hero-deco { position: absolute; inset: 0; pointer-events: none; }
 .deco { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; background: rgba(255, 255, 255, .94); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-md); font-family: var(--font-head); font-size: .92rem; font-weight: 600; color: var(--text); white-space: nowrap; animation: deco-float 6s ease-in-out infinite; }
 .deco-ico { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--lavender-soft); color: var(--purple); }
