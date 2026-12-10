@@ -39,6 +39,12 @@ window.JasI18n = (function () {
     return fill(v, vars);
   }
 
+  // Chinese headings: keep the last two characters with the closing punctuation,
+  // so a full stop or question mark never ends up alone on a new line.
+  function keepEnd(html) {
+    return html.replace(/([^\s<>]{2}[。，！？])$/, '<span class="nobr">$1</span>');
+  }
+
   function readVars(el) {
     var raw = el.getAttribute("data-i18n-vars");
     if (!raw) return null;
@@ -50,7 +56,7 @@ window.JasI18n = (function () {
     root.querySelectorAll("[data-i18n]").forEach(function (el) {
       var value = t(el.getAttribute("data-i18n"), readVars(el));
       if (el.tagName === "TITLE") el.textContent = value;
-      else el.innerHTML = value;
+      else el.innerHTML = lang === "zh" && /^H[1-3]$/.test(el.tagName) ? keepEnd(value) : value;
     });
     root.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {

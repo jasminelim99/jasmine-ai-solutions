@@ -6,7 +6,7 @@ window.JAS_LANG = window.JAS_LANG || {};
 window.JAS_LANG.zh = {
   /* Page meta & accessibility */
   "meta.title": "Jasmine AI Solutions | 工作更聪明，生意更成长。",
-  "meta.description": "为马来西亚中小企业提供实用的 AI 与数字化方案。完成免费业务评估，并通过 WhatsApp 与 Jasmine 联系。",
+  "meta.description": "为马来西亚中小企业提供实用的 AI 与数字化方案。完成免费生意诊断，并通过 WhatsApp 与 Jasmine 联系。",
   "a11y.skip": "跳到主要内容",
   "a11y.logo": "Jasmine AI Solutions，返回顶部",
   "a11y.mainNav": "主导航",
@@ -20,7 +20,7 @@ window.JAS_LANG.zh = {
   "nav.how": "合作流程",
   "nav.about": "关于我",
   "nav.faq": "常见问题",
-  "cta.assessment": "获取您的业务评估",
+  "cta.assessment": "获取您的生意诊断",
   "cta.explore": "了解我们的方案",
   "wa.hello": "你好 Jasmine，我想了解更多关于 Jasmine AI Solutions 的服务。",
   "wa.chat": "WhatsApp 联系我们",
@@ -85,7 +85,7 @@ window.JAS_LANG.zh = {
 
   /* How it works */
   "how.title": "简单几步，生意更聪明。",
-  "how.1.t": "业务评估",
+  "how.1.t": "生意诊断",
   "how.1.d": "告诉我们您的生意情况。",
   "how.2.t": "了解您的需求",
   "how.2.d": "我们会分析您的挑战与目标。",
@@ -98,17 +98,17 @@ window.JAS_LANG.zh = {
 
   /* Assessment intro */
   "as.badge": "大约只需 3–5 分钟",
-  "as.title": "让我们了解您的生意。",
-  "as.lead": "完成这份简短的评估，让我们更了解您的业务需求。",
+  "as.title": "让我们了解您的生意",
+  "as.lead": "完成这份简短的生意诊断，让我们更了解您的生意需求。",
   "as.step1": "回答八个简短问题",
   "as.step2": "您的答案会在 WhatsApp 中打开",
   "as.step3": "按下发送，与 Jasmine 分享",
   "as.reviewer": "由 Jasmine 亲自查看",
 
   /* Assessment form */
-  "form.successTitle": "谢谢！我们已收到您的评估。",
+  "form.successTitle": "谢谢！我们已收到您的生意诊断。",
   "form.successText": "我们会查看您的答案，并通过 WhatsApp 联系您。",
-  "form.title": "业务评估",
+  "form.title": "生意诊断",
   "form.required": "所有问题均为必填（<span class=\"req\" aria-hidden=\"true\">*</span>）。",
   "q1": "您的生意属于哪个行业？",
   "q1.ph": "例如：美容与保健、餐饮、零售",
@@ -142,7 +142,7 @@ window.JAS_LANG.zh = {
   "form.note": "<strong>提交后会打开 WhatsApp</strong>，并自动填入您的答案。请在 WhatsApp 中按下<strong>发送</strong>，与 Jasmine 分享。",
   "form.submit": "提交并打开 WhatsApp",
   "form.loading": "正在打开 WhatsApp…",
-  "form.footnote": "您的答案只会用于查看评估，并就此与您联系。",
+  "form.footnote": "您的答案只会用于这次生意诊断，并就此与您联系。",
 
   /* Validation messages */
   "err.industry": "请告诉我们您的生意属于哪个行业。",
@@ -179,7 +179,7 @@ window.JAS_LANG.zh = {
   "alert.network": "无法连接服务器，请检查网络后再试。",
 
   /* WhatsApp message sent to Jasmine */
-  "msg.title": "*业务评估 – Jasmine AI Solutions*",
+  "msg.title": "*生意诊断 – Jasmine AI Solutions*",
   "msg.q1": "1. 行业",
   "msg.q2": "2. 所在地",
   "msg.q3": "3. 使用的平台",
@@ -198,10 +198,10 @@ window.JAS_LANG.zh = {
   "faq.1.a": "AI 流程与跟进序列设计，以及企业网站开发。",
   "faq.2.q": "你们的服务适合谁？",
   "faq.2.a": "希望提升工作效率的马来西亚中小企业与小型企业主。",
-  "faq.3.q": "业务评估是怎么进行的？",
+  "faq.3.q": "生意诊断是怎么进行的？",
   "faq.3.a": "回答八个简短问题。您的答案会在 WhatsApp 中打开，按下发送即可与 Jasmine 分享。",
   "faq.4.q": "如何安排咨询？",
-  "faq.4.a": "完成<a href=\"#assessment\">业务评估</a>，或通过 <a href=\"https://wa.me/60182044589\" target=\"_blank\" rel=\"noopener\">WhatsApp（+60 18-204 4589）</a>联系我们。",
+  "faq.4.a": "完成<a href=\"#assessment\">生意诊断</a>，或通过 <a href=\"https://wa.me/60182044589\" target=\"_blank\" rel=\"noopener\">WhatsApp（+60 18-204 4589）</a>联系我们。",
 
   /* Final CTA */
   "cta.title": "准备好更聪明地工作了吗？",
@@ -211,7 +211,7 @@ window.JAS_LANG.zh = {
   "footer.tagline": "更聪明地工作，让生意持续成长。",
   "footer.quick": "快速链接",
   "footer.contact": "联系方式",
-  "footer.assessment": "业务评估",
+  "footer.assessment": "生意诊断",
   "footer.wa": "WhatsApp：{number}",
   "footer.rights": "© {year} Jasmine AI Solutions 版权所有。",
   "footer.country": "马来西亚",
