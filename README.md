@@ -12,7 +12,7 @@ All tokens are in `css/tokens.css`. There is no build step or framework.
 | Anchor | Section |
 |---|---|
 | `#top` | Hero: portrait, link cards, CTAs |
-| (band) | Platforms strip: WhatsApp, Instagram, Facebook, TikTok, 小红书 |
+| (band) | Platforms strip: WhatsApp, Instagram, Facebook, TikTok (小红书 icon kept in `assets/images/platforms/` for later) |
 | `#business-challenges` | Challenges (three cards) |
 | `#solutions` | AI Auto-Reply & Follow-Up · Website Development |
 | `#ai-flow` | Animated example flow (beauty centre, clearly labelled as an example) + link to the real workflow canvas + three feature cards |
