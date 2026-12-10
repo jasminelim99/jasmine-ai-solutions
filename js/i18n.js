@@ -40,9 +40,9 @@ window.JasI18n = (function () {
   }
 
   // Chinese headings: keep the last two characters with the closing punctuation,
-  // so a full stop or question mark never ends up alone on a new line.
+  // so a lone character or question mark never ends up alone on a new line.
   function keepEnd(html) {
-    return html.replace(/([^\s<>]{2}[。，！？])$/, '<span class="nobr">$1</span>');
+    return html.replace(/([\u4e00-\u9fff]{2}[，！？]?|[^\s<>]{2}[，！？])$/, '<span class="nobr">$1</span>');
   }
 
   function readVars(el) {
