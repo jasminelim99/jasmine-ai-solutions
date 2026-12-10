@@ -82,7 +82,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - No social media links. Add them to the footer in `js/components.js` once you have real URLs.
 
 ## Design skills for Claude Code
-`.claude/skills/` holds four design skills: frontend-design, landing-page-design, ui-ux-pro-max and responsive-design. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
+`.claude/skills/` holds seven design skills: frontend-design, landing-page-design, ui-ux-pro-max, responsive-design, impeccable, design-taste-frontend and gpt-taste (gpt-taste runs only when asked for by name). `skills-lock.json` records where the last three came from; `npx skills update` refreshes them. Claude Code sessions opened on this repository load them automatically. They are development tools only and are not part of the website.
 
 ## Languages (English / 中文)
 There are two language switches, "EN | 中" in the header and "Language / 语言" in the footer, and they stay in sync. It changes all text on the page straight away, without reloading. The choice is saved in the visitor's browser (localStorage `jas-lang`), and English is the default.
