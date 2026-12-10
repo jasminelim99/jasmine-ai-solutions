@@ -266,7 +266,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.015em; font-w
 .form-alert--error { background: var(--error-bg); color: var(--error); }
 .form-alert--notice { background: var(--notice-bg); color: var(--notice); border: 1px solid var(--line-strong); }
 .form-alert .btn-row { margin-top: var(--space-4); }
-.submit-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 var(--space-4); padding: var(--space-4); border-radius: var(--radius-md); background: var(--bg-light); border: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-muted); }
+.submit-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 var(--space-4); padding: var(--space-4) 0 0; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-muted); }
 .submit-note .icon { color: var(--whatsapp); width: 20px; height: 20px; margin-top: 1px; }
 .submit-note strong { color: var(--text); font-weight: 600; }
 .form-footnote { margin: var(--space-4) 0 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
