@@ -49,11 +49,11 @@ window.JAS_LANG.zh = {
   /* Challenges */
   "ch.title": "做生意，不应该这么复杂。",
   "ch.1.t": "重复性工作",
-  "ch.1.d": "每天都在回复同样的问题、处理同样的行政工作。",
+  "ch.1.d": "在 WhatsApp 上一遍又一遍地回答「多少钱？」「还有吗？」",
   "ch.2.t": "手动跟进客户",
-  "ch.2.d": "一忙起来，就很容易忘记跟进。",
+  "ch.2.d": "客户问完就没下文，因为根本没时间跟进。",
   "ch.3.t": "低效的业务流程",
-  "ch.3.d": "工具分散，拖慢整体效率。",
+  "ch.3.d": "询问在 WhatsApp，预约写在本子上，客户名单在 Excel。",
 
   /* Solutions */
   "sol.title": "帮助您的生意更聪明运作的方案。",
@@ -73,6 +73,23 @@ window.JAS_LANG.zh = {
   "ai.f2.d": "为常见的客户问题设计清晰的流程。",
   "ai.f3.t": "预约安排",
   "ai.f3.d": "引导客户询问，顺利转为预约。",
+
+  /* AI example flow & platforms */
+  "plat.title": "围绕您的客户每天在用的平台来设计",
+  "flow.label": "示例流程：美容中心",
+  "flow.canvas": "查看真实的工作流程画布",
+  "flow.1.when": "晚上 9:02",
+  "flow.1.t": "客户在 WhatsApp 询问",
+  "flow.1.msg": "「你好，做脸多少钱？」",
+  "flow.2.when": "晚上 9:02",
+  "flow.2.t": "AI 马上回复",
+  "flow.2.msg": "发送价目表和预约链接。",
+  "flow.3.when": "第二天",
+  "flow.3.t": "贴心跟进",
+  "flow.3.msg": "「还有兴趣吗？周六还有空档。」",
+  "flow.4.when": "已预约",
+  "flow.4.t": "预约成功",
+  "flow.4.msg": "周六 下午 3:00",
 
   /* Website section */
   "web.title": "打造更好的线上形象。",

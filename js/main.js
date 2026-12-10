@@ -101,13 +101,30 @@
   });
 
   /* ---------- Reveal on scroll ---------- */
+  // Sections ease in as they scroll into view; cards in a row follow one another.
+  // Skipped for "reduce motion"; the assessment form is never hidden.
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    document.querySelectorAll("main .section-head, main .flow-demo, main .device-stage, main .faq-list, main .cta-panel, main .section-cta").forEach(function (el) {
+      el.classList.add("reveal");
+    });
+    document.querySelectorAll("main .grid, main .steps").forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (el, i) {
+        el.classList.add("reveal");
+        el.style.setProperty("--d", i);
+      });
+    });
+  }
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add("is-visible");
+          io.unobserve(el);
+          // Once it has arrived, drop the reveal classes so hover effects work normally.
+          setTimeout(function () { el.classList.remove("reveal", "is-visible"); el.style.removeProperty("--d"); }, 1400);
         }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });

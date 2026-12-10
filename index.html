@@ -94,6 +94,20 @@
       </div>
     </section>
 
+    <!-- ============ Platforms ============ -->
+    <section class="platforms" aria-labelledby="platforms-title">
+      <div class="container platforms-inner">
+        <p class="platforms-title" id="platforms-title" data-i18n="plat.title">Built around the apps your customers already use</p>
+        <ul class="platform-list">
+          <li><img src="assets/images/platforms/whatsapp.svg" alt="" width="28" height="28" loading="lazy">WhatsApp</li>
+          <li><img src="assets/images/platforms/instagram.svg" alt="" width="28" height="28" loading="lazy">Instagram</li>
+          <li><img src="assets/images/platforms/facebook.svg" alt="" width="28" height="28" loading="lazy">Facebook</li>
+          <li><img src="assets/images/platforms/tiktok.svg" alt="" width="28" height="28" loading="lazy">TikTok</li>
+          <li><img src="assets/images/platforms/xiaohongshu.svg" alt="" width="28" height="28" loading="lazy"><span data-i18n="platform.Xiaohongshu">Xiaohongshu</span></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ 3. BUSINESS CHALLENGES ============ -->
     <section class="section section--tint" id="business-challenges" aria-labelledby="challenges-title">
       <div class="container">
@@ -101,9 +115,9 @@
           <h2 id="challenges-title" data-i18n="ch.title">Running a Business Shouldn’t Be This Complicated.</h2>
         </header>
         <div class="grid grid-3">
-          <article class="tile"><span class="tile-ico"><i data-icon="repeat"></i></span><h3 data-i18n="ch.1.t">Repetitive Tasks</h3><p data-i18n="ch.1.d">The same replies and admin, every single day.</p></article>
-          <article class="tile"><span class="tile-ico"><i data-icon="bell"></i></span><h3 data-i18n="ch.2.t">Manual Customer Follow-ups</h3><p data-i18n="ch.2.d">Easy to forget when you’re busy.</p></article>
-          <article class="tile"><span class="tile-ico"><i data-icon="shuffle"></i></span><h3 data-i18n="ch.3.t">Inefficient Business Processes</h3><p data-i18n="ch.3.d">Scattered tools slow everything down.</p></article>
+          <article class="tile tile--row"><div class="tile-head"><span class="tile-ico"><i data-icon="repeat"></i></span><h3 data-i18n="ch.1.t">Repetitive Tasks</h3></div><p data-i18n="ch.1.d">The same replies and admin, every single day.</p></article>
+          <article class="tile tile--row"><div class="tile-head"><span class="tile-ico"><i data-icon="bell"></i></span><h3 data-i18n="ch.2.t">Manual Customer Follow-ups</h3></div><p data-i18n="ch.2.d">Easy to forget when you’re busy.</p></article>
+          <article class="tile tile--row"><div class="tile-head"><span class="tile-ico"><i data-icon="shuffle"></i></span><h3 data-i18n="ch.3.t">Inefficient Business Processes</h3></div><p data-i18n="ch.3.d">Scattered tools slow everything down.</p></article>
         </div>
       </div>
     </section>
@@ -149,15 +163,38 @@
           <h2 id="ai-title" data-i18n="ai.title">Turn Repetitive Tasks Into Smarter Workflows.</h2>
           <p data-i18n="svc.ai.desc">Organise customer communication and follow-ups with structured AI workflows.</p>
         </header>
-        <figure>
-          <div class="preview-card">
-            <img src="assets/images/system/ai-flow-canvas.jpg" data-i18n-attr="alt:ai.canvasAlt" alt="AI workflow canvas: a schedule list node connected to two AI follow-up nodes and a change-flow node for a beauty-centre example" width="1774" height="887" loading="lazy">
+        <div class="flow-demo">
+          <div class="flow-top">
+            <p class="flow-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="flow.label">Example flow: a beauty centre</span></p>
+            <a class="text-link" href="assets/images/system/ai-flow-canvas.jpg" target="_blank" rel="noopener"><i data-icon="expand"></i><span data-i18n="flow.canvas">See the real workflow canvas</span></a>
           </div>
-          <figcaption class="preview-caption">
-            <span data-i18n="ai.caption"><strong>AI workflow canvas.</strong> Example follow-up flow for a beauty centre.</span>
-            <a class="text-link" href="assets/images/system/ai-flow-canvas.jpg" target="_blank" rel="noopener"><i data-icon="expand"></i><span data-i18n="ai.viewFull">View full size</span></a>
-          </figcaption>
-        </figure>
+          <ol class="flow">
+            <li class="flow-step" style="--i:0">
+              <span class="flow-ico flow-ico--brand"><img src="assets/images/platforms/whatsapp.svg" alt="" width="26" height="26"></span>
+              <span class="flow-when" data-i18n="flow.1.when">9:02 PM</span>
+              <strong data-i18n="flow.1.t">Customer asks on WhatsApp</strong>
+              <span class="flow-bubble flow-bubble--in" data-i18n="flow.1.msg">“Hi, how much is a facial?”</span>
+            </li>
+            <li class="flow-step" style="--i:1">
+              <span class="flow-ico"><i data-icon="sparkle"></i></span>
+              <span class="flow-when" data-i18n="flow.2.when">9:02 PM</span>
+              <strong data-i18n="flow.2.t">AI replies straight away</strong>
+              <span class="flow-bubble" data-i18n="flow.2.msg">Sends the price list and a booking link.</span>
+            </li>
+            <li class="flow-step" style="--i:2">
+              <span class="flow-ico"><i data-icon="clock"></i></span>
+              <span class="flow-when" data-i18n="flow.3.when">Next day</span>
+              <strong data-i18n="flow.3.t">Friendly follow-up</strong>
+              <span class="flow-bubble" data-i18n="flow.3.msg">“Still keen? Saturday slots are open.”</span>
+            </li>
+            <li class="flow-step" style="--i:3">
+              <span class="flow-ico flow-ico--done"><i data-icon="calendar"></i></span>
+              <span class="flow-when" data-i18n="flow.4.when">Booked</span>
+              <strong data-i18n="flow.4.t">Appointment confirmed</strong>
+              <span class="flow-bubble flow-bubble--ok" data-i18n="flow.4.msg">Saturday, 3:00 PM</span>
+            </li>
+          </ol>
+        </div>
         <div class="grid grid-3 feature-grid">
           <article class="mini-card"><span class="tile-ico"><i data-icon="bell"></i></span><div><h3 data-i18n="ai.f1.t">Customer Follow-ups</h3><p data-i18n="ai.f1.d">Timed follow-ups so enquiries aren’t forgotten.</p></div></article>
           <article class="mini-card"><span class="tile-ico"><i data-icon="flow"></i></span><div><h3 data-i18n="ai.f2.t">AI Workflow Design</h3><p data-i18n="ai.f2.d">Clear flows for common customer questions.</p></div></article>

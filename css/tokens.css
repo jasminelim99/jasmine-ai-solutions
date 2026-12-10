@@ -26,7 +26,7 @@
   --notice-bg: #F1EBFF;
 
   /* Gradients */
-  --grad-button: linear-gradient(135deg, #8A66EA 0%, var(--purple) 45%, var(--purple-deep) 100%);
+  --grad-button: linear-gradient(135deg, #7C58DE 0%, var(--purple) 45%, var(--purple-deep) 100%);
   --grad-stage:
     radial-gradient(70% 90% at 100% 0%, rgba(199, 181, 255, .85) 0%, rgba(199, 181, 255, 0) 65%),
     radial-gradient(60% 80% at 0% 100%, rgba(241, 235, 255, 1) 0%, rgba(241, 235, 255, 0) 70%),

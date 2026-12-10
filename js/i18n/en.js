@@ -49,11 +49,11 @@ window.JAS_LANG.en = {
   /* Challenges */
   "ch.title": "Running a Business Shouldn’t Be This Complicated.",
   "ch.1.t": "Repetitive Tasks",
-  "ch.1.d": "The same replies and admin, every single day.",
+  "ch.1.d": "Answering “How much?” and “Still available?” on WhatsApp, again and again.",
   "ch.2.t": "Manual Customer Follow-ups",
-  "ch.2.d": "Easy to forget when you’re busy.",
+  "ch.2.d": "Enquiries go quiet because no one had time to follow up.",
   "ch.3.t": "Inefficient Business Processes",
-  "ch.3.d": "Scattered tools slow everything down.",
+  "ch.3.d": "Enquiries in WhatsApp, bookings in a notebook, customer lists in Excel.",
 
   /* Solutions */
   "sol.title": "Solutions That Help Your Business Work Smarter.",
@@ -73,6 +73,23 @@ window.JAS_LANG.en = {
   "ai.f2.d": "Clear flows for common customer questions.",
   "ai.f3.t": "Appointment Coordination",
   "ai.f3.d": "Guide enquiries towards an appointment.",
+
+  /* AI example flow & platforms */
+  "plat.title": "Built around the apps your customers already use",
+  "flow.label": "Example flow: a beauty centre",
+  "flow.canvas": "See the real workflow canvas",
+  "flow.1.when": "9:02 PM",
+  "flow.1.t": "Customer asks on WhatsApp",
+  "flow.1.msg": "“Hi, how much is a facial?”",
+  "flow.2.when": "9:02 PM",
+  "flow.2.t": "AI replies straight away",
+  "flow.2.msg": "Sends the price list and a booking link.",
+  "flow.3.when": "Next day",
+  "flow.3.t": "Friendly follow-up",
+  "flow.3.msg": "“Still keen? Saturday slots are open.”",
+  "flow.4.when": "Booked",
+  "flow.4.t": "Appointment confirmed",
+  "flow.4.msg": "Saturday, 3:00 PM",
 
   /* Website section */
   "web.title": "Build a Better Online Presence.",

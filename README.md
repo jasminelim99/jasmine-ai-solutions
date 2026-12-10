@@ -12,9 +12,10 @@ All tokens are in `css/tokens.css`. There is no build step or framework.
 | Anchor | Section |
 |---|---|
 | `#top` | Hero: portrait, link cards, CTAs |
+| (band) | Platforms strip: WhatsApp, Instagram, Facebook, TikTok, 小红书 |
 | `#business-challenges` | Challenges (three cards) |
 | `#solutions` | AI Flow & Sequence Design · Website Development |
-| `#ai-flow` | AI workflow canvas preview + three feature cards |
+| `#ai-flow` | Animated example flow (beauty centre, clearly labelled as an example) + link to the real workflow canvas + three feature cards |
 | `#website` | Website desktop/mobile sample + two cards |
 | `#how-it-works` | Three steps |
 | `#about` | Meet Jasmine |
@@ -71,6 +72,12 @@ The animated mascot on the right of the hero is `assets/video/jasmine-mascot.web
 - Made from the original Kling clip: 720×1280, no sound, played forward then backward so the loop has no jump (10 s).
 - Autoplays muted, loops, plays inline, no controls; pauses when scrolled out of view.
 - To replace it, keep the same file names and a 9:16 shape.
+
+## Platform icons
+`assets/images/platforms/*.svg`. WhatsApp, TikTok and Facebook are the CC0 logos bundled with the design-taste skill (gilbarbara/logos); Instagram is the same set recoloured; 小红书 is a simple text mark. Shown only to say which apps the work is built around, not as partnerships.
+
+## Motion
+Sections fade up once as they scroll into view (`.reveal` in `js/main.js`), the hero copy enters on load, and the example flow steps light up in turn. All of it turns off for visitors with "reduce motion" on.
 
 ## Preview locally
 ```
