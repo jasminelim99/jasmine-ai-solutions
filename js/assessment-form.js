@@ -85,6 +85,9 @@
       if (!v.trim()) return "err.challenges";
       if (v.trim().length < 10) return "err.challengesShort";
     },
+    aiGoals: function (v) {
+      if (!v.trim()) return "err.aiGoals";
+    },
     budget: function (v) {
       if (!v.trim()) return "err.budget";
     },
@@ -168,6 +171,7 @@
       location: form.elements.location.value.trim(),
       platforms: platforms,
       challenges: form.elements.challenges.value.trim(),
+      aiGoals: form.elements.aiGoals.value.trim(),
       budget: form.elements.budget.value.trim(),
       contact: {
         fullName: form.elements.fullName.value.trim(),

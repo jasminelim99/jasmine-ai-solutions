@@ -294,13 +294,20 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="budget"><span class="q-num">05</span><span data-i18n="q5">What is your estimated budget for implementing AI Automation or business solutions?</span> <span class="req" aria-hidden="true">*</span></label>
+              <label class="field-label" for="aiGoals"><span class="q-num">05</span><span data-i18n="qAi">What would you like to improve in your business using AI tools?</span> <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="aiGoals-hint" data-i18n="qAi.hint">e.g. AI Automation or AI Video Content Creation</span>
+              <textarea class="textarea" id="aiGoals" name="aiGoals" required maxlength="1000" aria-describedby="aiGoals-hint aiGoals-error"></textarea>
+              <p class="field-error" id="aiGoals-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="budget"><span class="q-num">06</span><span data-i18n="q5">What is your estimated budget for implementing AI Automation or business solutions?</span> <span class="req" aria-hidden="true">*</span></label>
               <input class="input" type="text" id="budget" name="budget" data-i18n-attr="placeholder:q5.ph" placeholder="e.g. RM1,000 – RM3,000" required aria-describedby="budget-error" maxlength="80">
               <p class="field-error" id="budget-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>
             </div>
 
             <fieldset class="field">
-              <legend class="field-label"><span class="q-num">06</span><span data-i18n="q6">Your contact details</span> <span class="req" aria-hidden="true">*</span></legend>
+              <legend class="field-label"><span class="q-num">07</span><span data-i18n="q6">Your contact details</span> <span class="req" aria-hidden="true">*</span></legend>
               <div class="field-row">
                 <div class="full">
                   <label class="sub-label" for="fullName" data-i18n="q6.name">Full Name</label>
@@ -321,7 +328,7 @@
             </fieldset>
 
             <div class="field">
-              <label class="field-label" for="preferredDate"><span class="q-num">07</span><span data-i18n="q7">What is your preferred consultation date?</span> <span class="req" aria-hidden="true">*</span></label>
+              <label class="field-label" for="preferredDate"><span class="q-num">08</span><span data-i18n="q7">What is your preferred consultation date?</span> <span class="req" aria-hidden="true">*</span></label>
               <span class="field-hint" id="date-hint" data-i18n="q7.hint">Your preference only. We’ll confirm a time with you on WhatsApp.</span>
               <input class="input" type="date" id="preferredDate" name="preferredDate" required aria-describedby="date-hint preferredDate-error">
               <p class="field-error" id="preferredDate-error"><i data-icon="alert" class="icon-sm"></i><span></span></p>

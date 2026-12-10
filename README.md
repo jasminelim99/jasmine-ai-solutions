@@ -18,7 +18,7 @@ All tokens are in `css/tokens.css`. There is no build step or framework.
 | `#website` | Website desktop/mobile sample + two cards |
 | `#how-it-works` | Three steps |
 | `#about` | Meet Jasmine |
-| `#assessment` | Business Assessment form (7 questions) |
+| `#assessment` | Business Assessment form (8 questions) |
 | `#faq` | FAQ (four questions) |
 
 `assessment.html`, `ai-solutions.html`, `website-development.html` and `about.html` are redirect stubs. They forward old links to the matching anchor on `index.html`.
@@ -41,7 +41,7 @@ site.webmanifest      Add to Home Screen name, colours and icons
 ```
 
 ## How the assessment works
-1. The visitor fills in all seven questions. Every field is validated, and Q3 needs at least one platform.
+1. The visitor fills in all eight questions. Every field is validated, and Q3 needs at least one platform.
 2. **Submit & Open WhatsApp** builds a formatted message with every answer and opens `wa.me/60182044589` with that message filled in.
 3. **Nothing is sent until the visitor presses Send in WhatsApp.** The page says so. It also shows an "Open WhatsApp" link, in case a pop-up blocker stopped the new tab, and a "Copy answers" button.
 

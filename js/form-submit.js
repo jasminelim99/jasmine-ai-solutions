@@ -42,6 +42,7 @@ window.JasForms = (function () {
       q("msg.q2", data.location),
       q("msg.q3", platforms.join(zh ? "、" : ", ")),
       q("msg.q4", data.challenges),
+      q("msg.aiGoals", data.aiGoals),
       q("msg.q5", data.budget),
       "*" + t("msg.q6") + (zh ? "：" : ":") + "*",
       t("msg.name") + sep + c.fullName,
