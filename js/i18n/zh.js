@@ -39,7 +39,7 @@ window.JAS_LANG.zh = {
   "hero.decoFlowSub": "已排程",
 
   /* Services (shared names) */
-  "svc.ai": "AI 流程与<wbr>跟进序列设计",
+  "svc.ai": "AI 自动回复<wbr>与跟进",
   "svc.ai.desc": "通过结构化的 AI 工作流程，有条理地管理客户沟通与跟进。",
   "svc.web": "网站开发",
   "svc.web.desc": "为您的生意建立专业的线上形象。",
@@ -212,7 +212,7 @@ window.JAS_LANG.zh = {
   /* FAQ */
   "faq.title": "常见问题",
   "faq.1.q": "你们提供哪些服务？",
-  "faq.1.a": "AI 流程与跟进序列设计，以及企业网站开发。",
+  "faq.1.a": "AI 自动回复与客户跟进，以及企业网站开发。",
   "faq.2.q": "你们的服务适合谁？",
   "faq.2.a": "希望提升工作效率的马来西亚中小企业与小型企业主。",
   "faq.3.q": "生意诊断是怎么进行的？",

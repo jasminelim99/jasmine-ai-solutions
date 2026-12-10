@@ -39,7 +39,7 @@ window.JAS_LANG.en = {
   "hero.decoFlowSub": "Scheduled",
 
   /* Services (shared names) */
-  "svc.ai": "AI Flow & Sequence Design",
+  "svc.ai": "AI Auto-Reply & Follow-Up",
   "svc.ai.desc": "Organise customer communication and follow-ups with structured AI workflows.",
   "svc.web": "Website Development",
   "svc.web.desc": "Build a professional online presence for your business.",
@@ -212,7 +212,7 @@ window.JAS_LANG.en = {
   /* FAQ */
   "faq.title": "Frequently Asked Questions",
   "faq.1.q": "What services do you provide?",
-  "faq.1.a": "AI flow and sequence design, and business website development.",
+  "faq.1.a": "AI auto-reply and follow-up for your customers, and business website development.",
   "faq.2.q": "Who are your services suitable for?",
   "faq.2.a": "Malaysian SMEs and small business owners who want to work more efficiently.",
   "faq.3.q": "How does the Business Assessment work?",
