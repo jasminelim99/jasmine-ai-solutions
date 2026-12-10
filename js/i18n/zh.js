@@ -5,7 +5,7 @@
 window.JAS_LANG = window.JAS_LANG || {};
 window.JAS_LANG.zh = {
   /* Page meta & accessibility */
-  "meta.title": "Jasmine AI Solutions | 工作更聪明，生意更成长。",
+  "meta.title": "Jasmine AI Solutions | 工作更轻松，生意更兴旺。",
   "meta.description": "为马来西亚中小企业提供实用的 AI 与数字化方案。完成免费生意诊断，并通过 WhatsApp 与 Jasmine 联系。",
   "a11y.skip": "跳到主要内容",
   "a11y.logo": "Jasmine AI Solutions，返回顶部",
@@ -29,9 +29,9 @@ window.JAS_LANG.zh = {
   "common.sample": "设计示例",
 
   /* Hero */
-  "hero.badge": "专为中小企业打造的 AI 与数字化方案",
-  "hero.title": "工作更聪明，<br>生意更成长。",
-  "hero.lead": "实用的 AI 与数字化方案，让日常营运更简单。",
+  "hero.badge": "专为中小企业打造的 AI 方案",
+  "hero.title": "工作更轻松，<br>生意更兴旺。",
+  "hero.lead": "实用的 AI 工具和网站，让日常营运更简单。",
   "hero.aiSub": "有条理的客户跟进流程",
   "hero.webSub": "企业网站与营销着陆页",
   "hero.decoChat": "你好 Jasmine！",
