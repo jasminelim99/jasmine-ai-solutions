@@ -229,13 +229,55 @@
   });
   document.querySelectorAll("[data-demo-full]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var v = btn.parentNode.querySelector("video");
+      var box = btn.parentNode, v = box.querySelector("video");
       if (!v) return;
       v.currentTime = 0;
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
-      if (v.requestFullscreen) v.requestFullscreen().catch(function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
-      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      var native = function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
+      if (box.requestFullscreen) box.requestFullscreen().catch(native);
+      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else native();
     });
+  });
+
+  /* Step captions: a bar under each video, plus a text track for the
+     native player (iPhone full screen), both following the page language */
+  var tr = function (k) { return window.JasI18n && window.JasI18n.t ? window.JasI18n.t(k) : k; };
+  document.querySelectorAll("[data-demo-steps]").forEach(function (bar) {
+    var v = bar.parentNode.querySelector("video");
+    if (!v) return;
+    var steps = bar.getAttribute("data-demo-steps").split("|").map(function (x) {
+      var i = x.indexOf(" ");
+      return { at: parseFloat(x.slice(0, i)), key: x.slice(i + 1) };
+    });
+    var num = bar.querySelector(".demo-step-n"), txt = bar.querySelector(".demo-step-t");
+    var cur = -1;
+    var show = function (force) {
+      var t = v.currentTime || 0, n = 0;
+      for (var i = 0; i < steps.length; i++) if (t >= steps[i].at) n = i;
+      if (n === cur && !force) return;
+      cur = n;
+      num.textContent = (n + 1) + "/" + steps.length;
+      txt.setAttribute("data-i18n", steps[n].key);
+      txt.textContent = tr(steps[n].key);
+    };
+    var track = null;
+    var fillTrack = function () {
+      if (!v.addTextTrack || !window.VTTCue) return;
+      if (!track) { track = v.addTextTrack("captions", "Steps", document.documentElement.lang || "en"); track.mode = "hidden"; }
+      while (track.cues && track.cues.length) track.removeCue(track.cues[0]);
+      steps.forEach(function (st, i) {
+        var end = i + 1 < steps.length ? steps[i + 1].at : 600;
+        track.addCue(new VTTCue(st.at, end, (i + 1) + "/" + steps.length + "  " + tr(st.key)));
+      });
+    };
+    v.addEventListener("timeupdate", function () { show(false); });
+    v.addEventListener("seeked", function () { show(false); });
+    v.addEventListener("loadedmetadata", fillTrack);
+    v.addEventListener("webkitbeginfullscreen", function () { if (track) track.mode = "showing"; });
+    v.addEventListener("webkitendfullscreen", function () { if (track) track.mode = "hidden"; });
+    document.addEventListener("jas:langchange", function () { show(true); fillTrack(); });
+    show(true);
   });
 })();
