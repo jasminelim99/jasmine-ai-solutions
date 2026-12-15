@@ -108,7 +108,7 @@
     document.querySelectorAll("main .section-head, main .flow-demo, main .device-stage, main .faq-list, main .cta-panel, main .section-cta").forEach(function (el) {
       el.classList.add("reveal");
     });
-    document.querySelectorAll("main .grid, main .steps, main .example-grid").forEach(function (group) {
+    document.querySelectorAll("main .grid, main .steps, main .example-grid, main .demo-grid").forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (el, i) {
         el.classList.add("reveal");
         el.style.setProperty("--d", i);
@@ -206,4 +206,36 @@
       }, { once: true });
     }
   }
+})();
+
+/* AI demo videos: play while visible, full screen on request */
+(function () {
+  var vids = document.querySelectorAll("[data-demo-video]");
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  vids.forEach(function (v) {
+    if (reduce || !("IntersectionObserver" in window)) { v.controls = true; return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          v.preload = "auto";
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { v.controls = true; });
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.35 }).observe(v);
+  });
+  document.querySelectorAll("[data-demo-full]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.parentNode.querySelector("video");
+      if (!v) return;
+      v.currentTime = 0;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      if (v.requestFullscreen) v.requestFullscreen().catch(function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    });
+  });
 })();

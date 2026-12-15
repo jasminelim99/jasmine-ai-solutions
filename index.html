@@ -135,6 +135,7 @@
             <div class="service-body">
               <h3 data-i18n="svc.ai">AI Auto-Reply &amp; Follow-Up</h3>
               <p data-i18n="svc.ai.desc">Organise customer communication and follow-ups with structured AI workflows.</p>
+              <div class="live-links"><p data-i18n="demo.card">Watch it work on WhatsApp</p><ul><li><a href="#ai-demos"><i data-icon="play"></i> <span data-i18n="demo.wedding.t">Wedding planner</span></a></li><li><a href="#ai-demos"><i data-icon="play"></i> <span data-i18n="demo.beauty.t">Beauty centre</span></a></li></ul></div>
               <a class="text-link" href="#ai-flow"><span data-i18n="sol.aiLink">See how it works</span> <i data-icon="arrow"></i></a>
             </div>
           </article>
@@ -194,6 +195,33 @@
               <span class="flow-bubble flow-bubble--ok" data-i18n="flow.4.msg">Saturday, 3:00 PM</span>
             </li>
           </ol>
+        </div>
+        <div class="demos" id="ai-demos">
+          <div class="examples-head"><h3 data-i18n="demo.title">See it working on WhatsApp</h3><p data-i18n="demo.sub">Two demo businesses, recorded on the real system.</p></div>
+          <div class="demo-grid">
+            <figure class="demo-card">
+              <div class="demo-video">
+                <video muted loop playsinline preload="none" poster="assets/video/demos/wedding-poster.jpg" data-demo-video aria-describedby="demo-wedding-steps">
+                  <source src="assets/video/demos/wedding.webm" type="video/webm">
+                  <source src="assets/video/demos/wedding.mp4" type="video/mp4">
+                </video>
+                <span class="sample-label" data-i18n="demo.label">Demo</span>
+                <button class="demo-full" type="button" data-demo-full><i data-icon="expand"></i><span data-i18n="demo.full">Full screen</span></button>
+              </div>
+              <figcaption><strong data-i18n="demo.wedding.t">Wedding planner</strong><span id="demo-wedding-steps" data-i18n="demo.wedding.s">Auto welcome → wedding details form → handed to a planner</span></figcaption>
+            </figure>
+            <figure class="demo-card">
+              <div class="demo-video">
+                <video muted loop playsinline preload="none" poster="assets/video/demos/beauty-poster.jpg" data-demo-video aria-describedby="demo-beauty-steps">
+                  <source src="assets/video/demos/beauty.webm" type="video/webm">
+                  <source src="assets/video/demos/beauty.mp4" type="video/mp4">
+                </video>
+                <span class="sample-label" data-i18n="demo.label">Demo</span>
+                <button class="demo-full" type="button" data-demo-full><i data-icon="expand"></i><span data-i18n="demo.full">Full screen</span></button>
+              </div>
+              <figcaption><strong data-i18n="demo.beauty.t">Beauty centre</strong><span id="demo-beauty-steps" data-i18n="demo.beauty.s">Service menu → online booking → instant confirmation</span></figcaption>
+            </figure>
+          </div>
         </div>
         <div class="grid grid-3 feature-grid">
           <article class="mini-card"><span class="tile-ico"><i data-icon="bell"></i></span><div><h3 data-i18n="ai.f1.t">Customer Follow-ups</h3><p data-i18n="ai.f1.d">Timed follow-ups so enquiries aren’t forgotten.</p></div></article>

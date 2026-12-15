@@ -97,6 +97,16 @@ window.JAS_LANG.en = {
   "web.desktopAlt": "Sample website design on desktop: the Jasmine AI Solutions homepage",
   "web.mobileAlt": "The same sample design on a phone",
   "web.caption": "<strong>Sample shown:</strong> the Jasmine AI Solutions website. Not a client project.",
+  /* AI demo videos */
+  "demo.card": "Watch it work on WhatsApp",
+  "demo.title": "See it working on WhatsApp",
+  "demo.sub": "Two demo businesses, recorded on the real system.",
+  "demo.label": "Demo",
+  "demo.full": "Full screen",
+  "demo.wedding.t": "Wedding planner",
+  "demo.wedding.s": "Auto welcome → wedding details form → handed to a planner",
+  "demo.beauty.t": "Beauty centre",
+  "demo.beauty.s": "Service menu → online booking → instant confirmation",
   /* Website examples (live links) */
   "ex.card": "Live website examples",
   "ex.title": "Website examples",

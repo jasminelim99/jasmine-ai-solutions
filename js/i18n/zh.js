@@ -97,6 +97,16 @@ window.JAS_LANG.zh = {
   "web.desktopAlt": "电脑版网站设计示例：Jasmine AI Solutions 首页",
   "web.mobileAlt": "同一设计示例的手机版",
   "web.caption": "<strong>示例：</strong>Jasmine AI Solutions 官方网站，并非客户项目",
+  /* AI demo videos */
+  "demo.card": "看看它在 WhatsApp 上怎么运作",
+  "demo.title": "看看它在 WhatsApp 上怎么运作",
+  "demo.sub": "两个示范商家，用真实系统录制",
+  "demo.label": "示范",
+  "demo.full": "全屏观看",
+  "demo.wedding.t": "婚礼策划",
+  "demo.wedding.s": "自动欢迎 → 填写婚礼资料 → 转交策划师跟进",
+  "demo.beauty.t": "美容中心",
+  "demo.beauty.s": "服务选单 → 在线预约 → 马上收到确认",
   /* Website examples (live links) */
   "ex.card": "网站作品，点击即可打开",
   "ex.title": "网站作品",
