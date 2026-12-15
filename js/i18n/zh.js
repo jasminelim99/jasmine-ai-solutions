@@ -60,7 +60,7 @@ window.JAS_LANG.zh = {
   "sol.aiAlt": "AI 工作流程画布，展示美容中心的客户跟进流程",
   "sol.aiLink": "了解运作方式",
   "sol.webAlt": "网站设计示例：Jasmine AI Solutions 首页",
-  "sol.webLink": "查看网站方案",
+  "sol.webLink": "查看网站作品",
 
   /* AI section */
   "ai.title": "把重复性工作，变成更聪明的流程",
@@ -97,6 +97,15 @@ window.JAS_LANG.zh = {
   "web.desktopAlt": "电脑版网站设计示例：Jasmine AI Solutions 首页",
   "web.mobileAlt": "同一设计示例的手机版",
   "web.caption": "<strong>示例：</strong>Jasmine AI Solutions 官方网站，并非客户项目",
+  /* Website examples (live links) */
+  "ex.card": "网站作品，点击即可打开",
+  "ex.title": "网站作品",
+  "ex.sub": "点击网站，会在新分页打开",
+  "ex.visit": "打开网站",
+  "ex.melle": "烘焙甜点店",
+  "ex.wedding": "婚礼策划",
+  "ex.coolair": "冷气服务",
+  "ex.beauty": "美容中心",
   "web.f1.d": "专业地展示您的生意",
   "web.f2.d": "把访客转化为询问",
 

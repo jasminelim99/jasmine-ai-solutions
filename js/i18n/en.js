@@ -60,7 +60,7 @@ window.JAS_LANG.en = {
   "sol.aiAlt": "AI workflow canvas showing a beauty-centre follow-up flow",
   "sol.aiLink": "See how it works",
   "sol.webAlt": "Sample website design: the Jasmine AI Solutions homepage",
-  "sol.webLink": "See website options",
+  "sol.webLink": "See website examples",
 
   /* AI section */
   "ai.title": "Turn Repetitive Tasks Into Smarter Workflows.",
@@ -97,6 +97,15 @@ window.JAS_LANG.en = {
   "web.desktopAlt": "Sample website design on desktop: the Jasmine AI Solutions homepage",
   "web.mobileAlt": "The same sample design on a phone",
   "web.caption": "<strong>Sample shown:</strong> the Jasmine AI Solutions website. Not a client project.",
+  /* Website examples (live links) */
+  "ex.card": "Live website examples",
+  "ex.title": "Website examples",
+  "ex.sub": "Tap a website to open it in a new tab.",
+  "ex.visit": "Visit website",
+  "ex.melle": "Bakery & desserts",
+  "ex.wedding": "Wedding planning",
+  "ex.coolair": "Aircond services",
+  "ex.beauty": "Beauty & facial centre",
   "web.f1.d": "Showcase your business professionally.",
   "web.f2.d": "Turn visitors into enquiries.",
 

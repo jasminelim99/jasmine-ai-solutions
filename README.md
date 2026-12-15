@@ -16,7 +16,7 @@ All tokens are in `css/tokens.css`. There is no build step or framework.
 | `#business-challenges` | Challenges (three cards) |
 | `#solutions` | AI Auto-Reply & Follow-Up · Website Development |
 | `#ai-flow` | Animated example flow (beauty centre, clearly labelled as an example) + link to the real workflow canvas + three feature cards |
-| `#website` | Website desktop/mobile sample + two cards |
+| `#website` | Website desktop/mobile sample + live website examples (`#website-examples`, screenshots in `assets/images/samples/examples/`) + two cards |
 | `#how-it-works` | Three steps |
 | `#about` | Meet Jasmine |
 | `#assessment` | Business Assessment form (8 questions) |

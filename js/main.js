@@ -108,7 +108,7 @@
     document.querySelectorAll("main .section-head, main .flow-demo, main .device-stage, main .faq-list, main .cta-panel, main .section-cta").forEach(function (el) {
       el.classList.add("reveal");
     });
-    document.querySelectorAll("main .grid, main .steps").forEach(function (group) {
+    document.querySelectorAll("main .grid, main .steps, main .example-grid").forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (el, i) {
         el.classList.add("reveal");
         el.style.setProperty("--d", i);
